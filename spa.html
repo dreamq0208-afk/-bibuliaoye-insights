@@ -1,0 +1,4222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>毕不了业 | 播客洞察 · SPA</title>
+  <style>
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #0A1628;
+            color: #E2E8F0;
+            line-height: 1.75;
+            font-size: 16px;
+        }
+        a { color: #C9A54E; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #E8C96A; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(160deg, #0A1628 0%, #132237 40%, #1B3A5C 100%);
+            padding: 72px 0 56px;
+            text-align: center;
+            border-bottom: 2px solid #C9A54E;
+        }
+        .header h1 {
+            font-family: Georgia, "Noto Serif SC", "PingFang SC", serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        .header .hosts {
+            font-size: 1.05rem;
+            color: #94A3B8;
+            margin-bottom: 20px;
+        }
+        .gold-divider {
+            height: 2px;
+            max-width: 200px;
+            margin: 0 auto 20px;
+            background: linear-gradient(90deg, transparent, #C9A54E, transparent);
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .stat-pill {
+            border: 1px solid #C9A54E;
+            color: #C9A54E;
+            padding: 5px 18px;
+            border-radius: 2px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+        .header .description {
+            max-width: 720px;
+            margin: 0 auto;
+            color: #94A3B8;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== Category Nav ===== */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+            padding: 0;
+            background: #0E1D30;
+            border-bottom: 1px solid #1B3A5C;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .category-nav__tag,
+        .nav-tag {
+            padding: 14px 22px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #94A3B8;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .category-nav__tag:hover, .category-nav__tag.active,
+        .nav-tag:hover, .nav-tag.active {
+            color: #C9A54E;
+            border-bottom-color: #C9A54E;
+        }
+
+        /* ===== Section Title ===== */
+        .section-block,
+        .category-section {
+            padding: 56px 0 16px;
+        }
+        .section-header,
+        .category-section__header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .section-header .slash,
+        .category-section__marker {
+            color: #C9A54E;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .section-header h2,
+        .category-section__title {
+            font-family: Georgia, "Noto Serif SC", serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        .section-header .section-stats,
+        .category-section__stats {
+            color: #94A3B8;
+            font-size: 0.88rem;
+        }
+        .section-desc,
+        .category-section__desc {
+            color: #94A3B8;
+            font-size: 0.92rem;
+            margin-bottom: 28px;
+            padding-left: 44px;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, #C9A54E, transparent);
+            margin-bottom: 28px;
+        }
+
+        /* ===== Skill Cards Grid ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            padding-bottom: 24px;
+        }
+
+        /* --- Upper-Lower Structure Card --- */
+        .skill-card {
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-decoration: none;
+        }
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Card upper section — dark background with episode badge */
+        .skill-card__top {
+            background: #0E1D30;
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+        }
+        .skill-card__badge {
+            display: inline-block;
+            border: 1px solid #C9A96E;
+            color: #C9A96E;
+            padding: 3px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        /* Card lower section — slightly lighter background with content */
+        .skill-card__body {
+            background: #1A2F4A;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .skill-card__title {
+            font-family: Georgia, "Noto Serif SC", serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .skill-card__desc {
+            color: #94A3B8;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .skill-card__link {
+            color: #C9A96E;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .skill-card:hover .skill-card__link {
+            color: #E8C96A;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #1B3A5C;
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 42px;
+            height: 42px;
+            border-radius: 2px;
+            background: #C9A54E;
+            color: #0A1628;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(201,165,78,0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 200;
+        }
+        .back-to-top.visible { opacity: 1; }
+        .back-to-top:hover { background: #E8C96A; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .section-desc,
+            .category-section__desc { padding-left: 0; }
+        }
+    
+  /* ========== Reset & Base ========== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    color: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+  /* ========== Layout ========== */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 640px) { .container { padding: 0 16px; } }
+  /* ========== Top Nav ========== */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+    padding: 14px 0;
+  .top-nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; color: #94A3B8;
+    transition: color .2s;
+  .back-link:hover { color: #E8D5A8; }
+  .back-link svg { width: 16px; height: 16px; }
+  .nav-podcast-name {
+    font-size: 14px; color: #C9A96E; font-weight: 600;
+  /* ========== Hero ========== */
+  .hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid rgba(201,169,110,0.10);
+  .hero-tags {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  .hero-tag {
+    background: rgba(201,169,110,0.12);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 100px;
+    text-transform: uppercase;
+  .hero-tag-sep { color: #94A3B8; font-size: 12px; }
+  .hero h1 {
+    font-size: 40px; font-weight: 800; line-height: 1.2;
+    color: #F1F5F9; margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  .hero-desc {
+    font-size: 17px; color: #94A3B8; line-height: 1.75;
+  @media (max-width: 640px) {
+    .hero { padding: 40px 0 32px; }
+    .hero h1 { font-size: 28px; }
+    .hero-desc { font-size: 15px; }
+  /* ========== Section Common ========== */
+  .section { padding: 56px 0; }
+  .section + .section { border-top: 1px solid rgba(201,169,110,0.08); }
+  .section-header { margin-bottom: 36px; }
+  .section-title {
+    font-size: 26px; font-weight: 700; color: #F1F5F9;
+    display: flex; align-items: center; gap: 10px;
+  .section-title .icon { font-size: 24px; }
+  .section-subtitle { font-size: 15px; color: #94A3B8; }
+  /* ========== The Guide ========== */
+  .guide-step {
+    background: #111D33;
+    border: 1px solid rgba(201,169,110,0.10);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    transition: border-color .25s, box-shadow .25s;
+  .guide-step:hover {
+    border-color: rgba(201,169,110,0.25);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  .step-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 14px;
+  .step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800;
+    border-radius: 10px;
+    letter-spacing: -0.02em;
+  .step-header h3 {
+    font-size: 19px; font-weight: 700; color: #F1F5F9;
+    line-height: 1.4; padding-top: 4px;
+  .step-desc {
+    font-size: 15px; color: #94A3B8; line-height: 1.75;
+    margin-bottom: 16px; padding-left: 52px;
+  .step-quotes { padding-left: 52px; }
+  .step-quotes blockquote {
+    background: #0F1D32;
+    border-left: 3px solid #C9A96E;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  .step-quotes blockquote p {
+    font-size: 14px; color: #E2E8F0; line-height: 1.7;
+    font-style: italic;
+  .step-quotes blockquote cite {
+    display: block; margin-top: 8px;
+    font-size: 12px; color: #C9A96E; font-style: normal;
+    .guide-step { padding: 20px 18px 18px; }
+    .step-desc, .step-quotes { padding-left: 0; }
+    .step-header h3 { font-size: 17px; }
+  /* ========== Dos & Don'ts ========== */
+  .dos-donts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  @media (max-width: 700px) {
+    .dos-donts { grid-template-columns: 1fr; }
+  .dd-card {
+    border-radius: 12px; padding: 28px;
+    border: 1px solid transparent;
+  .dd-card--dont {
+    background: rgba(239,68,68,0.08);
+    border-color: rgba(239,68,68,0.18);
+  .dd-card--do {
+    background: rgba(16,185,129,0.08);
+    border-color: rgba(16,185,129,0.18);
+  .dd-card__title {
+    font-size: 16px; font-weight: 700; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  .dd-card--dont .dd-card__title { color: #EF4444; }
+  .dd-card--do .dd-card__title { color: #10B981; }
+  .dd-card__list { display: flex; flex-direction: column; gap: 10px; }
+  .dd-card__list li {
+    font-size: 14px; color: #E2E8F0; line-height: 1.65;
+    display: flex; align-items: flex-start; gap: 8px;
+  .dd-card--dont .dd-card__list li::before {
+    content: "✗"; color: #EF4444; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  .dd-card--do .dd-card__list li::before {
+    content: "✓"; color: #10B981; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  /* ========== Episode Perspectives ========== */
+  .ep-perspective {
+    transition: border-color .25s;
+  .ep-perspective:hover {
+    border-color: rgba(201,169,110,0.22);
+  .ep-perspective__header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 24px;
+    background: #0D1B2A;
+    border-bottom: 1px solid rgba(201,169,110,0.08);
+  .ep-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(201,169,110,0.14);
+    font-size: 12px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+  .ep-name {
+    font-size: 15px; font-weight: 600; color: #F1F5F9;
+  .ep-link {
+    margin-left: auto;
+    font-size: 12px;
+  .ep-link:hover { color: #E8D5A8; }
+  .ep-perspective__body { padding: 20px 24px; }
+  .ep-perspective__body blockquote {
+    padding: 14px 18px;
+    font-size: 14px; color: #E2E8F0;
+    font-style: italic; line-height: 1.7;
+  .tactics { display: flex; flex-direction: column; gap: 8px; }
+  .tactics li {
+    font-size: 14px; color: #94A3B8; line-height: 1.65;
+  .tactics li::before {
+    content: "▸"; color: #C9A96E; font-weight: 700; flex-shrink: 0;
+    .ep-perspective__header { padding: 14px 16px; }
+    .ep-perspective__body { padding: 16px; }
+  /* ========== Related Skills ========== */
+  .related-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  .related-card {
+    padding: 24px;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column; gap: 10px;
+  .related-card:hover {
+    border-color: rgba(201,169,110,0.30);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  .related-card__name {
+    font-size: 16px; font-weight: 700; color: #F1F5F9;
+  .related-card__meta {
+    font-size: 12px; color: #94A3B8;
+  .related-card__desc {
+    font-size: 13px; color: #94A3B8; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  /* ========== Footer ========== */
+  .site-footer {
+    border-top: 1px solid rgba(201,169,110,0.10);
+  .footer-line {
+    font-size: 13px; color: #64748B; line-height: 1.8;
+  .footer-line a { color: #C9A96E; transition: color .2s; }
+  .footer-line a:hover { color: #E8D5A8; }
+  /* ========== Decorative Gradient ========== */
+  .hero::before {
+    content: "";
+    position: fixed; top: 0; left: 0; right: 0; height: 400px;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 100%);
+    pointer-events: none; z-index: -1;
+  /* ========== Scroll-reveal animation ========== */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .5s ease, transform .5s ease;
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .spa-page { display: none; }
+    .spa-page[data-page="index"] .category-nav { position: sticky; top: 0; z-index: 50; }
+    
+  </style>
+</head>
+<body>
+
+<div class="spa-page" data-page="index" style="display:none;">
+<header class="header">
+        <div class="container">
+            <h1>毕不了业</h1>
+            <p class="hosts">🎙️ 宏宏、羊伊</p>
+            <div class="gold-divider"></div>
+            <div class="stats-row">
+                <span class="stat-pill">97 集分析</span>
+                <span class="stat-pill">18 个主题</span>
+                <span class="stat-pill">{{TOTAL_INSIGHTS}} 个洞察</span>
+                <span class="stat-pill">7 个分类</span>
+            </div>
+            <p class="description">这档播客以两位30+女性主播的真实职场与人生经历为底色，从精力管理、情绪拆解到财富框架与关系边界，构建了一套面向当代年轻人的自我探索系统。内容兼具金融大厂的专业视角与长跑越野的身体实践，在不确定的时代中传递‘主体性’与‘知行合一’的行动哲学。</p>
+        </div>
+    </header>
+
+    <nav class="category-nav">
+        <a class="category-nav__tag" href="#cat-职业成长">职业成长</a>
+<a class="category-nav__tag" href="#cat-情绪心力">情绪心力</a>
+<a class="category-nav__tag" href="#cat-财富金钱">财富金钱</a>
+<a class="category-nav__tag" href="#cat-人生选择">人生选择</a>
+<a class="category-nav__tag" href="#cat-习惯精力">习惯精力</a>
+<a class="category-nav__tag" href="#cat-关系边界">关系边界</a>
+<a class="category-nav__tag" href="#cat-表达沟通">表达沟通</a>
+    </nav>
+
+    <main class="container">
+        
+    <section class="category-section" id="cat-职业成长">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">职业成长</h2>
+            <span class="category-section__stats">4 项技能 | 13 条洞察</span>
+        </div>
+        <div class="category-section__desc">围绕职场进阶、思维模型、信任构建与职业转型的核心议题，帮助听众在下行周期中锻造可迁移的‘真本事’。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/energy-management.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">精力管理</h3>
+                <p class="skill-card__desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是探索自己与世界的工具，而非目的本身。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/first-principles-thinking.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">第一性原理思维</h3>
+                <p class="skill-card__desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对接现实，从而夺回工作领域中的主体性。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/workplace-trust.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">2 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">职场信任构建</h3>
+                <p class="skill-card__desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、可信度与亲密度的信任交换。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/career-transition.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">转型与深耕</h3>
+                <p class="skill-card__desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的交集，是普通人破局的关键。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-情绪心力">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">情绪心力</h2>
+            <span class="category-section__stats">3 项技能 | 10 条洞察</span>
+        </div>
+        <div class="category-section__desc">聚焦焦虑拆解、高敏感自处与主体性建立，帮助听众在情绪波动中保持稳定内核，夺回人生掌控权。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/anxiety-deconstruction.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">焦虑拆解</h3>
+                <p class="skill-card__desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行动力与清晰感。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/high-sensitivity-self-care.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">高敏感自处</h3>
+                <p class="skill-card__desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，是高敏感者的生存智慧。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/subjectivity-building.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">主体性建立</h3>
+                <p class="skill-card__desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东亚文化语境下的必修功课。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-财富金钱">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">财富金钱</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从财富框架搭建到周期中的消费观，帮助听众建立与金钱的健康关系，在流动中创造能量与价值。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/wealth-framework.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">财富框架搭建</h3>
+                <p class="skill-card__desc">赚钱的本质是价值交换。在谈财富之前，先看清自己的资源禀赋与基本盘，不带评判地全然接受自己的牌，才能建立长期可持续的财富系统。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/consumer-cycle-awareness.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">周期中的消费观</h3>
+                <p class="skill-card__desc">在经济上行与下行的周期轮动中，区分什么是时代推着走的消费，什么是内心真正的必须。剥离社会期待与阶层符号，在有限资源中回归本真。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-人生选择">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">人生选择</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">探讨在人生分岔路口如何决策、如何与随机性和解，以及如何在未准备好的时刻勇敢跃迁。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/hardship-leap.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">硬撑与跃迁</h3>
+                <p class="skill-card__desc">生活没有那么多十拿九稳，很多快速成长发生在不得不硬着头皮上的时刻。硬撑的本质是在做没有准备好但又不得不做的事，这往往是功力大涨的契机。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/randomness-and-surrender.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">随机与臣服</h3>
+                <p class="skill-card__desc">人生既有随机性也有必然性。成功也许是运气，但日复一日的坚持不随机。学会接受无常、顺势而为，在随机中守护本我的确定性。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-习惯精力">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">习惯精力</h2>
+            <span class="category-section__stats">3 项技能 | 9 条洞察</span>
+        </div>
+        <div class="category-section__desc">从习惯养成、运动心流到反倦怠系统，帮助听众建立不依赖意志力的自主循环，在每日行动中重获掌控感。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/habit-formation.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">习惯养成</h3>
+                <p class="skill-card__desc">习惯构成了人一天60%以上的行为。真正持久的改变不是靠意志力，而是承认自己的脆弱，在清醒时刻提前部署，让好习惯顺着最小阻力自然流淌。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/sport-flow.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">运动与心流</h3>
+                <p class="skill-card__desc">运动是找回主体性、自我价值感和掌控感的重要途径。当我们全身心投入并把自己置之度外时，焦虑与迷茫会被轻轻关在心门之外。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/anti-burnout.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">反倦怠</h3>
+                <p class="skill-card__desc">长期高压后的身心俱疲并非因为不自律，而是能量支持系统尚未搭建完成。通过明确目标、分类时间、夺回定义权，建立不需要太多消耗就能主动充能的动态平衡。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-关系边界">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">关系边界</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从亲密关系修炼到耗电型关系的逃离，帮助听众在人际交往中守住边界、表达真实，构建滋养而非消耗的连接。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/boundary-guarding.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">边界守护</h3>
+                <p class="skill-card__desc">人际关系中的许多痛苦源于边界失守。无论是得寸进尺的登门槛效应，还是耗电型关系的情感掠夺，守住边界都需要识别动机、建立需求清单，并勇敢完成边界表达。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/intimacy-practice.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">亲密关系修炼</h3>
+                <p class="skill-card__desc">亲密关系是把小猫肚皮展现给别人，我们交出了依赖，也给了对方伤害我们的武器。学会在情绪海啸中看懂心理剧本，用成年的自己拥抱内在小孩，是爱的终身课题。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-表达沟通">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">表达沟通</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从高效表达到销售影响力的构建，帮助听众把内在实力清晰看见且有效放大，在职场与生活中建立信任与价值交换。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/effective-expression.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">高效表达</h3>
+                <p class="skill-card__desc">表达不佳往往不是嘴笨，而是深度思考与逻辑框架的缺失。表达力是思考力、逻辑力、语言组织力三位一体的综合能力，是把复杂感受转化为清晰表达的核心竞争力。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/sales-influence.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">2 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">销售与影响力</h3>
+                <p class="skill-card__desc">销售力是离人性最近、离交易最近的能力。任何岗位做到顶级都离不开价值交换。构建信任、洞察需求、传递价值，是职场通关的终极密码。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="gold-divider" style="margin-bottom:20px;max-width:120px;"></div>
+            <p>生成时间：2026-04-16 15:24 · 数据来源：<a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank">小宇宙</a></p>
+            <p style="margin-top:4px;color:#475569;">Podcast Analyzer · 播客内容洞察引擎</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+</div><div class="spa-page" data-page="skills/anti-burnout" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">习惯精力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>反倦怠</h1>
+    <p class="hero-desc">长期高压后的身心俱疲并非因为不自律，而是能量支持系统尚未搭建完成。通过明确目标、分类时间、夺回定义权，建立不需要太多消耗就能主动充能的动态平衡。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>真正厉害的人把休息放在战略高度</h3>
+                </div>
+                <p class="step-desc">不敢休息、不会休息，可能是因为战略不清晰。无论你是佛的人还是卷的人，都必须学会休息。过度工作与过度休息都经历过，最终找到自己的精力节律就是收获。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"身边那些“真正厉害”的人，TA们其实都很会休息，并且是把放在人生牌局的战略高度上去遵守和执行的。"</p>
+                    <cite>— EP.72 72|卷王坦白局：我们为什么会有休息羞耻</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"卷过也躺过，松弛过也紧绷过，过度工作过度休息都经历过，最终找到自己的精力节律就是收获！"</p>
+                    <cite>— EP.72 72|卷王坦白局：我们为什么会有休息羞耻</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>明确目标是补充认知能量的关键</h3>
+                </div>
+                <p class="step-desc">明确目标、拆解目标可以极大调动注意力，帮助补充认知能量。人总倾向于高估一天能做的事，而低估一年能做的事。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"明确目标、拆解目标可以极大调动我们的注意力。帮助补充认知能量。"</p>
+                    <cite>— EP.78 78|反倦怠：对抗长期低迷与过度消耗，建立自主循环的能量系统</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"人总倾向于高估一天能做的事，而低估一年能做的事。"</p>
+                    <cite>— EP.78 78|反倦怠：对抗长期低迷与过度消耗，建立自主循环的能量系统</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>用效用函数审视每一件事的滋养或消耗</h3>
+                </div>
+                <p class="step-desc">洗碗、洗衣、打扫等日复一日的琐碎不被看见，便会持续榨干能量。学会分类时间、定义价值，夺回对时间的定义权和分配权。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"学会用“效用函数”来审视生活：每一件事带给你的，到底是滋养，还是消耗？"</p>
+                    <cite>— EP.83 83|为什么时间永远不够用？隐形劳动如何让我们“陷入贫困”</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"时间是我们最公平也最残酷的财富。当开始审视，什么在滋养你，什么在消耗你，改变的开关或许就已经按下。"</p>
+                    <cite>— EP.83 83|为什么时间永远不够用？隐形劳动如何让我们“陷入贫困”</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把忙碌当作敬业和价值的证明</li>
+<li><span class="icon">✗</span> 用躺平报复性休息但并未真正恢复</li>
+<li><span class="icon">✗</span> 忽视隐形劳动对能量的持续透支</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能主动安排战略性休息而不愧疚</li>
+<li><span class="icon">✓</span> 建立了个人能量收支的觉察系统</li>
+<li><span class="icon">✓</span> 能区分高能量活动与低能量琐事</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于反倦怠的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.72</span>
+                <span class="ep-name">72|卷王坦白局：我们为什么会有休息羞耻</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=72|卷王坦白局：我们为什么会有休息羞耻" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"之前的不敢休息，不会休息可能是因为战略不清晰"</p></blockquote>
+                <ul class='tactics'><li>把休息写进周计划的战略位置</li><li>区分被动躺平与主动恢复</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.83</span>
+                <span class="ep-name">83|为什么时间永远不够用？隐形劳动如何让我们“陷入贫困”</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=83|为什么时间永远不够用？隐形劳动如何让我们“陷入贫困”" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"洗碗、洗衣、打扫…这些日复一日的琐碎，不被看见，不被计量，它们便成了我们能量账户上持续被划走的透支。"</p></blockquote>
+                <ul class='tactics'><li>记录一周所有隐形劳动</li><li>对低愉悦高消耗的琐事进行外包或简化</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="habit-formation.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">习惯养成</span>
+            <span class="related-card__desc">习惯构成了人一天60%以上的行为。真正持久的改变不是靠意志力，而是承认自己的脆弱，在清醒时刻提前部署，让好习惯顺着最小阻</span>
+        </a>
+
+        <a href="sport-flow.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">运动与心流</span>
+            <span class="related-card__desc">运动是找回主体性、自我价值感和掌控感的重要途径。当我们全身心投入并把自己置之度外时，焦虑与迷茫会被轻轻关在心门之外。</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/anxiety-deconstruction" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">情绪心力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 个洞察</span>
+    </div>
+    <h1>焦虑拆解</h1>
+    <p class="hero-desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行动力与清晰感。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 4 期节目的 4 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>焦虑的近义词是自由</h3>
+                </div>
+                <p class="step-desc">焦虑也分很多种，需要自己去回溯和探索。焦虑的反义词是具体、控制、计划、确定，而它的近义词可以总结为自由——既是对自由的恐惧，亦是对自由的渴望。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"焦虑的反义词有很多：具体、控制、计划、确定…但焦虑的近义词好像可以总结为一个：自由。焦虑是对自由的恐惧，亦是对自由的渴望。"</p>
+                    <cite>— EP.6 06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>真正的痛苦是预期之外、脱离掌控的</h3>
+                </div>
+                <p class="step-desc">所有别人说的苦、以为的苦都不算苦。真正的痛苦永远是那些预期之外、始料未及、脱离掌控的。跳过情绪，就能看见精神的自由。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"所有别人说的苦以为的苦都不算苦，真正的痛苦对于我们而言永远是那些预期之外、始料未及、脱离掌控的。"</p>
+                    <cite>— EP.22 22|跑不到的柏马终点，没赶上的股票市场：原来一切痛苦的根源都在于“我不接受”</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"其实痛苦就在那里，它是一场经历，只要跳过情绪，就看见精神的自由。"</p>
+                    <cite>— EP.22 22|跑不到的柏马终点，没赶上的股票市场：原来一切痛苦的根源都在于“我不接受”</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>戳破延迟满足的陷阱</h3>
+                </div>
+                <p class="step-desc">被误解的延迟满足，本质是在富足情况下为更有价值的长远结果放弃即时满足的自控力，而不是不断延后自我价值实现与享受快乐的时刻。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"延迟满足本身是在富足情况下为更有价值的长远的结果放弃及时满足的自控力；不是不断延后自我价值实现的时刻，获得奖赏的时刻和享受快乐的时刻。"</p>
+                    <cite>— EP.29 29|你不是延迟满足，你只是在恐惧幸福</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"好的东西是生长出来的，不是等出来的。"</p>
+                    <cite>— EP.29 29|你不是延迟满足，你只是在恐惧幸福</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h3>消除选择模糊才能停止逃避</h3>
+                </div>
+                <p class="step-desc">拖延、摆烂、暴食往往不是意志力薄弱，而是因为我们把自己被动置于了选择模糊的境地。清晰边界才能更好地全情投入。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"所谓选择模糊，是我们在面对众多可能性时无法做出清晰、明确的选择。"</p>
+                    <cite>— EP.39 39|坏情绪自救计划-为什么一休息就有羞耻感？为什么明明撑了却还想吃？</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"把这个模糊的东西找出来，正视它、面对它、解决它，是每个人必须学习对自救指南。"</p>
+                    <cite>— EP.39 39|坏情绪自救计划-为什么一休息就有羞耻感？为什么明明撑了却还想吃？</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把焦虑当作需要消灭的敌人</li>
+<li><span class="icon">✗</span> 用不断忙碌来逃避真正的问题</li>
+<li><span class="icon">✗</span> 将享乐不断推迟到虚无的终点</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能在焦虑时写下具体的三件可控小事</li>
+<li><span class="icon">✓</span> 面对意外挫折时较快恢复平静</li>
+<li><span class="icon">✓</span> 能在当下找到微小而具体的快乐</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 4 期节目中关于焦虑拆解的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.6</span>
+                <span class="ep-name">06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"焦虑也分很多种，这需要我们自己去回溯，去探索。"</p></blockquote>
+                <ul class='tactics'><li>给焦虑写病历，记录触发场景和具体想法</li><li>把焦虑翻译成对自由的渴望清单</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.29</span>
+                <span class="ep-name">29|你不是延迟满足，你只是在恐惧幸福</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=29|你不是延迟满足，你只是在恐惧幸福" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"The journey is the reward"</p></blockquote>
+                <ul class='tactics'><li>在长远目标中设置阶段性奖励</li><li>每天记录一件当下就能享受的微小快乐</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="high-sensitivity-self-care.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">高敏感自处</span>
+            <span class="related-card__desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，</span>
+        </a>
+
+        <a href="subjectivity-building.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">主体性建立</span>
+            <span class="related-card__desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/boundary-guarding" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">关系边界</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>边界守护</h1>
+    <p class="hero-desc">人际关系中的许多痛苦源于边界失守。无论是得寸进尺的登门槛效应，还是耗电型关系的情感掠夺，守住边界都需要识别动机、建立需求清单，并勇敢完成边界表达。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>你在别人的世界是配角，别人在你的世界也是配角</h3>
+                </div>
+                <p class="step-desc">我们不怕被拒绝，同理我们也有勇气去拒绝别人。实际上我们在别人的世界始终是配角，所有人在我们的世界里，也都没有我们自己重要。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"实际上我们在别人的世界始终是配角，同理，所有人在我们的世界里，也都没有我们自己重要。"</p>
+                    <cite>— EP.41 41|不是我不懂拒绝，是TA太“会”提要求！遇到得寸进尺的人，如何守住底线</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"无论在什么场景下，我们都可以勇敢提需求，只要保持尊重，这没什么需要反思的。"</p>
+                    <cite>— EP.41 41|不是我不懂拒绝，是TA太“会”提要求！遇到得寸进尺的人，如何守住底线</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>允许关系变质是一种终极心法</h3>
+                </div>
+                <p class="step-desc">耗电型关系的本质是一方在配合对方演一场烂戏码。逃离的方法从物理隔离到话题管控，终极心法则是允许关系自然变质，主动去选择美好。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"在一段让人不舒服的关系里，本质是其中一方在配合对方演一场“我们依旧处于过去相处模式”里的烂戏码。"</p>
+                    <cite>— EP.42 42|表演型社交真的很累，停止表演我却不会！</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"关系会变化，但我们每个人都有主动去选择美好的权利。"</p>
+                    <cite>— EP.42 42|表演型社交真的很累，停止表演我却不会！</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>用公式完成边界表达</h3>
+                </div>
+                <p class="step-desc">主体性重建不仅需要识别动机真伪、建立需求清单，还需要在关系中守住边界，在委屈中勇敢表达。对抗伤害的底气与真诚待人的柔软可以共存。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"主体性重建方法论：识别动机真伪、建立需求清单，用公式完成边界表达。"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"既有对抗伤害的底气，也有真诚待人的柔软"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 为了显得Nice而开出让步的口子</li>
+<li><span class="icon">✗</span> 用沉默和疏远代替清晰的边界表达</li>
+<li><span class="icon">✗</span> 因为过去的情分而忍受现在的消耗</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能温和而坚定地说出不</li>
+<li><span class="icon">✓</span> 会主动远离持续消耗自己的关系</li>
+<li><span class="icon">✓</span> 表达需求时不附带过度的解释与道歉</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于边界守护的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.41</span>
+                <span class="ep-name">41|不是我不懂拒绝，是TA太“会”提要求！遇到得寸进尺的人，如何守住底线</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=41|不是我不懂拒绝，是TA太“会”提要求！遇到得寸进尺的人，如何守住底线" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"心理学上著名的弗里德曼#庭院招牌实验#为“得寸进尺”这种行为找到了心理学层面的原因，也称#登门槛效应#"</p></blockquote>
+                <ul class='tactics'><li>识别对方是否在使用登门槛策略</li><li>在第一次提要求时就评估自己是否能接受后续加码</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.42</span>
+                <span class="ep-name">42|表演型社交真的很累，停止表演我却不会！</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=42|表演型社交真的很累，停止表演我却不会！" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"初级：物理隔离➕时空错位；中级：话题管控➕夺回主体性；终极心法：允许关系变质"</p></blockquote>
+                <ul class='tactics'><li>对耗电型关系实施物理隔离</li><li>夺回对话主导权减少情感配合</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="intimacy-practice.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">亲密关系修炼</span>
+            <span class="related-card__desc">亲密关系是把小猫肚皮展现给别人，我们交出了依赖，也给了对方伤害我们的武器。学会在情绪海啸中看懂心理剧本，用成年的自己拥抱</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/career-transition" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">职业成长</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>转型与深耕</h1>
+    <p class="hero-desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的交集，是普通人破局的关键。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 4 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>元能力是可以迁徙的</h3>
+                </div>
+                <p class="step-desc">无论行业是否还在，无论转型与否，将过往积累转化为可迁移模型并尝试以此为原点扩展边界，是我们不成为人形机器人的自救之法。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"将过往积累转化为可迁移模型并尝试以此为原点扩展边界，是我们不成为“人形机器人”的自救之法。主业很难从一而终，但“元能力”是可以迁徙的。"</p>
+                    <cite>— EP.48 48|平庸混沌只来自想象，我选择带着“元能力”迁徙</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>职业自由的三角是禀赋乘热爱乘市场</h3>
+                </div>
+                <p class="step-desc">真正的职业自由不是自由职业，而是无论是否脱离平台都能独立生存、创造价值的能力。找到禀赋、热爱与市场的交集，就是个人最优解。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"人如何练就无论是否脱离平台都能独立生存在社会上养活自己、创造价值的能力要素"</p>
+                    <cite>— EP.63 63|大厂十年渡劫记——割舍几百万年薪，找到职业自由的千种可能</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"刘飞老师为我们带来真正的职业自由的可能三角：禀赋×热爱×市场，快去找到你的最优解吧！"</p>
+                    <cite>— EP.63 63|大厂十年渡劫记——割舍几百万年薪，找到职业自由的千种可能</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>用安索夫矩阵规划个人职业增长</h3>
+                </div>
+                <p class="step-desc">市场渗透、产品开发、市场开发、多元化四种策略，可以巧妙对应每个人当下阶段的困局与野心。职业增长的路径是有迹可循的。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"本期节目我们会借用一个诞生于1957年，指引无数企业破局的战略增长模型——安索夫矩阵...其中包括的市场渗透、产品开发、市场开发、多元化这四种策略，也能巧妙对应每个人当下阶段的困局与野心。"</p>
+                    <cite>— EP.86 86|想转行真的很难吗？如何用旧经验撬动新世界</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"职业增长的路径一定是有迹可循的"</p>
+                    <cite>— EP.86 86|想转行真的很难吗？如何用旧经验撬动新世界</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 盲目裸辞却没有可迁移的核心能力</li>
+<li><span class="icon">✗</span> 把平台光环当成个人实力</li>
+<li><span class="icon">✗</span> 追逐风口而忽视自身禀赋与市场需求的匹配</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能清晰列出自己可迁移的三种核心能力</li>
+<li><span class="icon">✓</span> 在不同项目中都能看到旧经验与新领域的连接点</li>
+<li><span class="icon">✓</span> 有脱离平台仍能独立变现的初步验证</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 4 期节目中关于转型与深耕的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.48</span>
+                <span class="ep-name">48|平庸混沌只来自想象，我选择带着“元能力”迁徙</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=48|平庸混沌只来自想象，我选择带着“元能力”迁徙" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"主业很难从一而终，但“元能力”是可以迁徙的。"</p></blockquote>
+                <ul class='tactics'><li>盘点过往项目中的通用方法论</li><li>用安索夫矩阵分析个人职业路径</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.63</span>
+                <span class="ep-name">63|大厂十年渡劫记——割舍几百万年薪，找到职业自由的千种可能</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=63|大厂十年渡劫记——割舍几百万年薪，找到职业自由的千种可能" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"刘飞老师为我们带来真正的职业自由的可能三角：禀赋×热爱×市场"</p></blockquote>
+                <ul class='tactics'><li>列出自己擅长且市场愿意付费的三件事</li><li>小范围验证最小可行产品</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="energy-management.html" class="related-card">
+            <span class="related-card__meta">4 集 · 4 洞察</span>
+            <span class="related-card__name">精力管理</span>
+            <span class="related-card__desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是</span>
+        </a>
+
+        <a href="first-principles-thinking.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">第一性原理思维</span>
+            <span class="related-card__desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对</span>
+        </a>
+
+        <a href="workplace-trust.html" class="related-card">
+            <span class="related-card__meta">2 集 · 3 洞察</span>
+            <span class="related-card__name">职场信任构建</span>
+            <span class="related-card__desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/consumer-cycle-awareness" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">财富金钱</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>周期中的消费观</h1>
+    <p class="hero-desc">在经济上行与下行的周期轮动中，区分什么是时代推着走的消费，什么是内心真正的必须。剥离社会期待与阶层符号，在有限资源中回归本真。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>警惕时代浪潮中的惯性消费</h3>
+                </div>
+                <p class="step-desc">上了一层高速前进的电梯，腿被门夹在中间，想走又走不了，想停又停不下。很多消费并非出自真正的自我，而是被时代惯性与社会评价推着走。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"惯性是存在于时代浪潮之中的。上了一层高速前进的电梯，腿被门夹在中间，想走又走不了，想停又停不下"</p>
+                    <cite>— EP.49 49|“停不下来”的中产们，选择还是宿命？</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"那些被时代推着走的消费与选择，有多少出自真正的自我？"</p>
+                    <cite>— EP.66 66|“上行期”消费观大盘点！周期轮回，我们如何更好地安放自身</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>下行期才是认识自己的开始</h3>
+                </div>
+                <p class="step-desc">当资源变得有限，我们好像更知道自己想要的也并不多。剥离社会期待与阶层符号后，才能听见自己内心的秩序。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"剥离了社会期待与阶层符号，什么才是内心真正的必须？"</p>
+                    <cite>— EP.66 66|“上行期”消费观大盘点！周期轮回，我们如何更好地安放自身</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"也许，所谓的“下行期”才是我们真正认识自己的开始。"</p>
+                    <cite>— EP.66 66|“上行期”消费观大盘点！周期轮回，我们如何更好地安放自身</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>用经济学概念丈量自我国力</h3>
+                </div>
+                <p class="step-desc">消费、投资、净进出口这三个经济学概念也可以成为丈量自我国力的标尺。消费是满足内需的底气，投资是给未来的蓄力，净出口是向外输出价值、向内回流成长的双向奔赴。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"消费不是简单的花钱，是满足内需的底气；投资也不止是金钱，是给未来的蓄力；净出口就更有意思了，它超越了单纯工作和搞钱的狭义定义，变成我们作为独立个体向外输出价值、向内回流成长的双向奔赴。"</p>
+                    <cite>— EP.80 80|新年第一局！让我们像建设国家一样建设自己</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把消费升级等同于自我价值提升</li>
+<li><span class="icon">✗</span> 在下行期仍然维持上行期的支出惯性</li>
+<li><span class="icon">✗</span> 用借贷维持超出能力的阶层符号</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能清晰区分想要与需要</li>
+<li><span class="icon">✓</span> 消费决策受内心秩序而非社交货币驱动</li>
+<li><span class="icon">✓</span> 在经济波动中保持支出弹性</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于周期中的消费观的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.49</span>
+                <span class="ep-name">49|“停不下来”的中产们，选择还是宿命？</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=49|“停不下来”的中产们，选择还是宿命？" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"评判“我想要” 还是“别人想要我”的5个问题：1.现实发生了什么？2.这是谁的看法？3.他想借这个看法向我表达什么？4.你是否愿意接受TA的影响？5.什么是我想要的？"</p></blockquote>
+                <ul class='tactics'><li>在每次大额消费前过一遍五个问题</li><li>建立消费冷静期</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.66</span>
+                <span class="ep-name">66|“上行期”消费观大盘点！周期轮回，我们如何更好地安放自身</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=66|“上行期”消费观大盘点！周期轮回，我们如何更好地安放自身" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"无论身处周期哪个刻度，真正的丰盛始于放下比、回归本真。"</p></blockquote>
+                <ul class='tactics'><li>盘点过去一年的消费，标记出时代惯性驱动的部分</li><li>重新定义个人的必须品清单</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="wealth-framework.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">财富框架搭建</span>
+            <span class="related-card__desc">赚钱的本质是价值交换。在谈财富之前，先看清自己的资源禀赋与基本盘，不带评判地全然接受自己的牌，才能建立长期可持续的财富系</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/effective-expression" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">表达沟通</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>高效表达</h1>
+    <p class="hero-desc">表达不佳往往不是嘴笨，而是深度思考与逻辑框架的缺失。表达力是思考力、逻辑力、语言组织力三位一体的综合能力，是把复杂感受转化为清晰表达的核心竞争力。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>表达力背后是认知冰山</h3>
+                </div>
+                <p class="step-desc">总觉得想法很多却说不清，述职紧张、汇报抓不住重点，根源往往不是嘴笨，而是深度思考与逻辑框架的缺失。表达是认知的外化。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"表达力可以拆解为为：思考力、逻辑力、语言组织力三位一体的综合能力，表达不佳往往不是嘴笨，而是深度思考与逻辑框架的缺失。"</p>
+                    <cite>— EP.92 92|嘴笨吃大亏！如何建立高效清晰的表达系统</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"这不是一期教你“耍嘴皮子”的演讲课，而是一次关于如何让内在实力被清晰看见且有效放大的探索和实践。"</p>
+                    <cite>— EP.92 92|嘴笨吃大亏！如何建立高效清晰的表达系统</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>把Ego放小，把心力放大</h3>
+                </div>
+                <p class="step-desc">面对聚光灯下的时刻，尴尬和不自然多数来自高估自身行为被他人关注的程度。成为焦点与I人或E人无关，与刻意练习有关，关键是把自我中心压到最小。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"把Ego放小，把心力放大。"</p>
+                    <cite>— EP.50 50| I人强装社交悍匪：聚光灯下Gin住不易，压制ego全靠心力</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"尴尬和不自然多数来自我们会高估自身行为被他人关注的程度。"</p>
+                    <cite>— EP.50 50| I人强装社交悍匪：聚光灯下Gin住不易，压制ego全靠心力</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>在适宜环境中滋养底层自信</h3>
+                </div>
+                <p class="step-desc">人都需要被激励，但激励方式因人而异。羞于夸赞与被夸赞的背后可能与不配得感有关。找到自己更趋于稳固强韧的工作与关系环境，构建稳定的底层自信。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"愿我们都找到自己最适宜的环境，滋养坚韧的内部力量，构建稳定的底层自信"</p>
+                    <cite>— EP.28 28|赞美这道微光！刺破卑微拧巴的皮，滋养稳定坚韧的核</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"为什么明明被鼓励却会感到羞愧？配得感来源自我肯定还是外界反馈？"</p>
+                    <cite>— EP.28 28|赞美这道微光！刺破卑微拧巴的皮，滋养稳定坚韧的核</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 只练习说话技巧而不提升思考深度</li>
+<li><span class="icon">✗</span> 在公众场合过度关注自己的表现</li>
+<li><span class="icon">✗</span> 因为害怕被评价而回避表达机会</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能用一句话说清复杂问题的核心</li>
+<li><span class="icon">✓</span> 在紧张场合也能保持稳定输出</li>
+<li><span class="icon">✓</span> 表达时关注听众需求而非自我展示</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于高效表达的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.92</span>
+                <span class="ep-name">92|嘴笨吃大亏！如何建立高效清晰的表达系统</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=92|嘴笨吃大亏！如何建立高效清晰的表达系统" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"如果我们可以不断提高将复杂感受转化成清晰表达的能力，其实也是在帮我们对抗混沌、对抗人性的局限。"</p></blockquote>
+                <ul class='tactics'><li>建立个人表达框架库</li><li>用AI辅助梳理逻辑结构</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.50</span>
+                <span class="ep-name">50| I人强装社交悍匪：聚光灯下Gin住不易，压制ego全靠心力</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=50| I人强装社交悍匪：聚光灯下Gin住不易，压制ego全靠心力" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"有时候成为聚光灯下的焦点与“I”“E”无关，与刻意练习有关。"</p></blockquote>
+                <ul class='tactics'><li>提前进行低 stakes 的公开表达练习</li><li>把注意力从自我转移到信息传递上</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="sales-influence.html" class="related-card">
+            <span class="related-card__meta">2 集 · 3 洞察</span>
+            <span class="related-card__name">销售与影响力</span>
+            <span class="related-card__desc">销售力是离人性最近、离交易最近的能力。任何岗位做到顶级都离不开价值交换。构建信任、洞察需求、传递价值，是职场通关的终极密</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/energy-management" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">职业成长</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 个洞察</span>
+    </div>
+    <h1>精力管理</h1>
+    <p class="hero-desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是探索自己与世界的工具，而非目的本身。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 4 期节目的 4 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>把精力管理当作探索工具而非目的</h3>
+                </div>
+                <p class="step-desc">当我们还有很多事情想做、很多地方想去时，才会希望自己的能量满格。精力管理的终极意义是服务于自我探索与世界探求，而不是让自己变成无情的工作机器。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"精力管理不是目的，只是我们更好地去探索自己、探求世界的工具。"</p>
+                    <cite>— EP.2 02|&quot;高能量&quot;感的术与法｜没有理论，全是实践的精力管理指南</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"因为还有很多事情想做，才会感觉时间不够用；因为还有很多地方想去，才会希望自己的能量能够满格。"</p>
+                    <cite>— EP.2 02|&quot;高能量&quot;感的术与法｜没有理论，全是实践的精力管理指南</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>用习惯替代意志力消耗</h3>
+                </div>
+                <p class="step-desc">真正融入生命的转变，不是每天动用意志、损耗心力去做的事。把不理智的自己当成对手，在清醒时刻提前部署，让好习惯顺着最小阻力自然流淌。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"真正融入生命、让转变发生的事情，一定不是每天都要动用意志、损耗心力去做的事。"</p>
+                    <cite>— EP.35 35|用主动习得的惯性：让目标实现，让自己自由</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"在“少有的清醒时刻”提前安排部署，把不理智的自己当成对手，预测TA的行动，破坏TA的行动，并且记录，复盘，迭代。"</p>
+                    <cite>— EP.35 35|用主动习得的惯性：让目标实现，让自己自由</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>四维度动态平衡补充能量</h3>
+                </div>
+                <p class="step-desc">身体、情绪、认知、意志四个象限同步补给，才能实现激活而不疲惫。警惕内容单一、目标模糊、害怕失败等日常能量泄漏点。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"只有 4 个维度同步补给，才能实现 “激活而不疲惫”。"</p>
+                    <cite>— EP.78 78|反倦怠：对抗长期低迷与过度消耗，建立自主循环的能量系统</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"高能量➕高唤醒🟰反倦怠。"</p>
+                    <cite>— EP.78 78|反倦怠：对抗长期低迷与过度消耗，建立自主循环的能量系统</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h3>提升深度睡眠质量与认知效率</h3>
+                </div>
+                <p class="step-desc">把一天过成两天的关键不是挤时间，而是提升能量密度与时间效率。提升深睡时长占比、保护前额叶、减少内耗，才能让节省下来的时间真正还给自己。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"提升深睡时长占比才是有效休息的关键，通过科学方式让自己的深度睡眠达到20%的理想占比"</p>
+                    <cite>— EP.87 87|如何在24小时内过够48小时？重新校准好状态</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"工作效率提升的关键是保护我们的“前额叶”：心态上“抢跑”，行动上通过丝滑小连招巧妙骗过大脑，并通过主动干预让自己适应深度工作"</p>
+                    <cite>— EP.87 87|如何在24小时内过够48小时？重新校准好状态</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把精力管理等同于时间管理，疯狂挤压睡眠</li>
+<li><span class="icon">✗</span> 依赖意志力硬撑，忽视习惯的力量</li>
+<li><span class="icon">✗</span> 只在身体疲惫时才想起休息，忽略情绪和意志能量的消耗</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 不需要闹钟也能自然醒且白天清醒</li>
+<li><span class="icon">✓</span> 能连续专注深度工作而不感到被掏空</li>
+<li><span class="icon">✓</span> 面对突发任务时情绪稳定、有余力应对</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 4 期节目中关于精力管理的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.2</span>
+                <span class="ep-name">02|&quot;高能量&quot;感的术与法｜没有理论，全是实践的精力管理指南</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=02|&amp;quot;高能量&amp;quot;感的术与法｜没有理论，全是实践的精力管理指南" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"精力管理不是目的，只是我们更好地去探索自己、探求世界的工具。"</p></blockquote>
+                <ul class='tactics'><li>将精力管理视为手段而非终点</li><li>用探索欲驱动能量补充</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.35</span>
+                <span class="ep-name">35|用主动习得的惯性：让目标实现，让自己自由</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=35|用主动习得的惯性：让目标实现，让自己自由" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"运动是一个神奇的“母”习惯，帮我们更好建立其它积极的习惯。"</p></blockquote>
+                <ul class='tactics'><li>用运动作为触发其他好习惯的母习惯</li><li>提前在清醒时布置环境减少阻力</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="first-principles-thinking.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">第一性原理思维</span>
+            <span class="related-card__desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对</span>
+        </a>
+
+        <a href="workplace-trust.html" class="related-card">
+            <span class="related-card__meta">2 集 · 3 洞察</span>
+            <span class="related-card__name">职场信任构建</span>
+            <span class="related-card__desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、</span>
+        </a>
+
+        <a href="career-transition.html" class="related-card">
+            <span class="related-card__meta">4 集 · 3 洞察</span>
+            <span class="related-card__name">转型与深耕</span>
+            <span class="related-card__desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/first-principles-thinking" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">职业成长</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>第一性原理思维</h1>
+    <p class="hero-desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对接现实，从而夺回工作领域中的主体性。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>情绪是非常好的信源，把它拆解为客观现状</h3>
+                </div>
+                <p class="step-desc">过度揣测他人意图会导致严重内耗。如果熟练掌握第一性原理，情绪可以成为指引我们对接客观现实的信号，而非淹没我们的洪水。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"真正消耗人的不是情绪，因为如果熟练掌握第一性原理，情绪其实是一个非常好的信源，把它拆解为客观现状并用行为去对接是一个能让我们在职场中越走越顺的好路径。"</p>
+                    <cite>— EP.31 31|年终考评稳了！“第一性原理”职场版实操指南</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>知行合一的关键在于“合”</h3>
+                </div>
+                <p class="step-desc">知行合一是知、行、合、一四件事，而非简单的两件事。99%的卡点在于缺少“合”——在心上学，在事上炼，不断迭代，合于惟一。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"知行合一不是简简单单的“知”“行”两件事，而是知、行、合、一四件事。容易被99%的人所忽视的，就是其中的“合”，在心上学，在事上炼，由此迭代，合于惟一。"</p>
+                    <cite>— EP.53 53|人一旦开窍，就会变得特别厉害：拆解从知到行的最大卡点</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>用SOP和第一性原理掌控工作流</h3>
+                </div>
+                <p class="step-desc">从重复劳动中提炼方法论，用SOP和AI解放时间；进阶拆解工作流，用第一性原理掌控项目节奏，让自己成为与公司价值分配一致的利益共同体。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"初阶如何从重复劳动中提炼方法论，用SOP和AI解放时间；进阶怎样拆解工作流，用第一性原理掌控项目节奏"</p>
+                    <cite>— EP.74 74|极致工作的终点，是拥有“不工作”的自由</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把情绪当作敌人而非信号</li>
+<li><span class="icon">✗</span> 知道很多道理却从未在事上炼</li>
+<li><span class="icon">✗</span> 陷入流程细节而忘记最初目标</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 遇到冲突先问事实是什么</li>
+<li><span class="icon">✓</span> 能快速把复杂问题拆到最小可行动单元</li>
+<li><span class="icon">✓</span> 定期用第一性原理复盘工作流程</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于第一性原理思维的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.31</span>
+                <span class="ep-name">31|年终考评稳了！“第一性原理”职场版实操指南</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=31|年终考评稳了！“第一性原理”职场版实操指南" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"真正消耗人的不是情绪，因为如果熟练掌握第一性原理，情绪其实是一个非常好的信源"</p></blockquote>
+                <ul class='tactics'><li>遇到内耗时先写出现状事实</li><li>把情绪翻译成可操作的下一步行动</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.53</span>
+                <span class="ep-name">53|人一旦开窍，就会变得特别厉害：拆解从知到行的最大卡点</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=53|人一旦开窍，就会变得特别厉害：拆解从知到行的最大卡点" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"当发现掌握知行合一的实操，我的生活也不再被卡住。"</p></blockquote>
+                <ul class='tactics'><li>在每次行动后专门留出反思整合时间</li><li>建立个人知识库连接理论与实践</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="energy-management.html" class="related-card">
+            <span class="related-card__meta">4 集 · 4 洞察</span>
+            <span class="related-card__name">精力管理</span>
+            <span class="related-card__desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是</span>
+        </a>
+
+        <a href="workplace-trust.html" class="related-card">
+            <span class="related-card__meta">2 集 · 3 洞察</span>
+            <span class="related-card__name">职场信任构建</span>
+            <span class="related-card__desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、</span>
+        </a>
+
+        <a href="career-transition.html" class="related-card">
+            <span class="related-card__meta">4 集 · 3 洞察</span>
+            <span class="related-card__name">转型与深耕</span>
+            <span class="related-card__desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/habit-formation" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">习惯精力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>习惯养成</h1>
+    <p class="hero-desc">习惯构成了人一天60%以上的行为。真正持久的改变不是靠意志力，而是承认自己的脆弱，在清醒时刻提前部署，让好习惯顺着最小阻力自然流淌。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>世界的河流顺着最小阻力流淌</h3>
+                </div>
+                <p class="step-desc">竭尽全力的时候，也要停下来思考：在一个时间内没什么动力是很正常的。有的时候完全没动力，可能因为这件事本身就是错误的。利用智能和观察，聪明高效地做事。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"这世界的河流，都是顺着最小阻力流淌的"</p>
+                    <cite>— EP.23 23|为什么人们如此擅长自我磨损？一鼓作的气与庖丁用的刀</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"“以无厚入有间”的境界并不是只让我们做让自己舒服的事，而是利用我们的智能和观察，聪明、高效的做事"</p>
+                    <cite>— EP.23 23|为什么人们如此擅长自我磨损？一鼓作的气与庖丁用的刀</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>把不理智的自己当成对手提前部署</h3>
+                </div>
+                <p class="step-desc">了解习惯的形成机制后就会明白，那些看上去习得良好习惯的人并不是多么自律，而是能在清醒时刻提前安排部署，预测不理智的自己的行动并破坏它。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"那些看上去习得良好习惯并把生活安排的井井有条、向着目标前进的人们并不是有多么强大的意志或者多么自律，而是能承认并了解自己的脆弱（vulnerabilities），然后在“少有的清醒时刻”提前安排部署"</p>
+                    <cite>— EP.35 35|用主动习得的惯性：让目标实现，让自己自由</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"把不理智的自己当成对手，预测TA的行动，破坏TA的行动，并且记录，复盘，迭代。"</p>
+                    <cite>— EP.35 35|用主动习得的惯性：让目标实现，让自己自由</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>掌握知行合一让生活不再被卡住</h3>
+                </div>
+                <p class="step-desc">知、行、合、一是习惯迭代的核心。在心上学，在事上炼，由此迭代，合于惟一。当发现掌握知行合一的实操，生活就不再被卡住。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"当发现掌握知行合一的实操，我的生活也不再被卡住。"</p>
+                    <cite>— EP.53 53|人一旦开窍，就会变得特别厉害：拆解从知到行的最大卡点</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 依赖意志力硬撑而非设计环境</li>
+<li><span class="icon">✗</span> 在没动力时自责而不是审视目标</li>
+<li><span class="icon">✗</span> 追求完美的习惯打卡导致破窗效应</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能自动执行关键日常行为无需思考</li>
+<li><span class="icon">✓</span> 在环境变化时快速重建习惯系统</li>
+<li><span class="icon">✓</span> 习惯与身份认同绑定而非结果驱动</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于习惯养成的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.23</span>
+                <span class="ep-name">23|为什么人们如此擅长自我磨损？一鼓作的气与庖丁用的刀</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=23|为什么人们如此擅长自我磨损？一鼓作的气与庖丁用的刀" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"有的时候你完全没动力，可能因为这件事本身就是错误的。"</p></blockquote>
+                <ul class='tactics'><li>当连续三天不想行动时审视目标本身</li><li>减少摩擦让习惯路径阻力最小化</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.35</span>
+                <span class="ep-name">35|用主动习得的惯性：让目标实现，让自己自由</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=35|用主动习得的惯性：让目标实现，让自己自由" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"运动是一个神奇的“母”习惯，帮我们更好建立其它积极的习惯。"</p></blockquote>
+                <ul class='tactics'><li>选择一个母习惯带动其他习惯</li><li>睡前布置好第二天的行动环境</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="sport-flow.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">运动与心流</span>
+            <span class="related-card__desc">运动是找回主体性、自我价值感和掌控感的重要途径。当我们全身心投入并把自己置之度外时，焦虑与迷茫会被轻轻关在心门之外。</span>
+        </a>
+
+        <a href="anti-burnout.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">反倦怠</span>
+            <span class="related-card__desc">长期高压后的身心俱疲并非因为不自律，而是能量支持系统尚未搭建完成。通过明确目标、分类时间、夺回定义权，建立不需要太多消耗</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/hardship-leap" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">人生选择</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>硬撑与跃迁</h1>
+    <p class="hero-desc">生活没有那么多十拿九稳，很多快速成长发生在不得不硬着头皮上的时刻。硬撑的本质是在做没有准备好但又不得不做的事，这往往是功力大涨的契机。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>硬撑是快速提升的关键时机</h3>
+                </div>
+                <p class="step-desc">硬撑的本质是在坚持做一件你没有那么准备好但又不得不做的事情。无论最终结果如何，至少对自己是有某种好处的。机会来了，先试一试。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"硬撑的本质是在坚持做一件你没有那么准备好但又不得不做的事情。这很有可能是让自己功力大涨的一次好机会，无论这件事最终结果如何，至少对自己是有某种好处的"</p>
+                    <cite>— EP.25 25|还没准备好？那也得上啊！Let‘s 硬撑</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"机会如果来了，无论你觉得有没有准备好，咱们都争取先试一试。"</p>
+                    <cite>— EP.25 25|还没准备好？那也得上啊！Let‘s 硬撑</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>选择的背面是代价与成本</h3>
+                </div>
+                <p class="step-desc">选择和权衡是每个人成长和职业中逃脱不开的课题。自由地去选择，勇敢地为这个选择承担责任。不必回头看，也无须和他人比较。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"选择和权衡真的是每个人的成长和职业中都逃脱不开的问题。自由的去选择，勇敢地为这个选择承担责任。"</p>
+                    <cite>— EP.38 38|人生的容错率是很高，但前提是你得先选！</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"a还是b真的没那么重要，重要的是选择时的勇气和选择后的耐心。"</p>
+                    <cite>— EP.38 38|人生的容错率是很高，但前提是你得先选！</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>在不确定的世界里轻盈站稳</h3>
+                </div>
+                <p class="step-desc">面对逃离国企、反感加班、学历自卑等具体困境，关键在于构建更轻盈、自洽的生活。没有标准答案，但可以有具体的思考框架和可操作的站稳姿势。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"无论你正站在职业的十字路口，还是在日常的疲惫中寻找意义，希望这期节目可以为你提供具体的思考框架，和可操作的“站稳姿势”。"</p>
+                    <cite>— EP.61 61|逃离国企、反感加班、学历自卑，如何在不确定的世界里轻盈站稳</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"希望我们都能在喧嚣中找回内心的坐标，构建更轻盈、自洽的生活。"</p>
+                    <cite>— EP.61 61|逃离国企、反感加班、学历自卑，如何在不确定的世界里轻盈站稳</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 因为没准备好而拒绝所有机会</li>
+<li><span class="icon">✗</span> 在选择后不断美化未选择的路</li>
+<li><span class="icon">✗</span> 把别人的标准当作自己的选择依据</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能在机会来临时先接下再准备</li>
+<li><span class="icon">✓</span> 选择后较少陷入后悔与比较</li>
+<li><span class="icon">✓</span> 建立了个人决策的价值观排序</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于硬撑与跃迁的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.25</span>
+                <span class="ep-name">25|还没准备好？那也得上啊！Let‘s 硬撑</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=25|还没准备好？那也得上啊！Let‘s 硬撑" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"不可能完完全全准备不好的，因为你完完全全准备不好的机会，它根本就不会降临在你的头上"</p></blockquote>
+                <ul class='tactics'><li>用72小时法则接下机会再完善准备</li><li>把每次硬撑后复盘作为成长燃料</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.38</span>
+                <span class="ep-name">38|人生的容错率是很高，但前提是你得先选！</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=38|人生的容错率是很高，但前提是你得先选！" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"绝不仅有就意味着不必后悔，独一无二也等同于不用比较"</p></blockquote>
+                <ul class='tactics'><li>写下选择的代价并主动承担</li><li>建立选择后的三个月耐心观察期</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="randomness-and-surrender.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">随机与臣服</span>
+            <span class="related-card__desc">人生既有随机性也有必然性。成功也许是运气，但日复一日的坚持不随机。学会接受无常、顺势而为，在随机中守护本我的确定性。</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/high-sensitivity-self-care" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">情绪心力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>高敏感自处</h1>
+    <p class="hero-desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，是高敏感者的生存智慧。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>高敏感让五感变得更敏锐</h3>
+                </div>
+                <p class="step-desc">抛开波动的情绪，也可以用眼耳口心多去体察独属秋天的色彩、触感、气味。高敏感是天赋，关键在于把敏锐度导向外部世界而非自我攻击。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"高敏感令我们更容易emo，但也让人的五感变得更敏锐。"</p>
+                    <cite>— EP.26 26|高敏究竟是我的福，还是我的祸！？秋季反EMO治愈清单</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"抛开波动的情绪，也可以用眼耳口心多去体察独属秋天的色彩、触感、气味"</p>
+                    <cite>— EP.26 26|高敏究竟是我的福，还是我的祸！？秋季反EMO治愈清单</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>承认脆弱才是突破瓶颈的开始</h3>
+                </div>
+                <p class="step-desc">荣格的潜意识决定论告诉我们：学会接纳那些被压抑被忽略的部分，有时候承认想赢怕输的脆弱，才是打破执念与突破瓶颈的开始。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"荣格的潜意识决定论：学会接纳那些被压抑被忽略的部分，有时候承认想赢怕输的脆弱，可能才是突破瓶颈的开始。"</p>
+                    <cite>— EP.44 44|马拉松“逼”我学会直面脆弱：如果逃避阴影，命运就会重复</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"我们的生活需要“韧性”而非“刚性”：避免过度消耗，留白是为了持续进化。"</p>
+                    <cite>— EP.44 44|马拉松“逼”我学会直面脆弱：如果逃避阴影，命运就会重复</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>恐惧是未被签收的礼物</h3>
+                </div>
+                <p class="step-desc">那些让我们深夜惊醒的恐惧、莫名崩溃的瞬间，或许都藏着未被读懂的自己。直面恐惧的第一步，就是承认它背后可能是未被看见的需要。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"那些让你深夜惊醒的恐惧、让你莫名崩溃的瞬间，或许都藏着未被读懂的自己。"</p>
+                    <cite>— EP.60 60|恐惧是未被签收的礼物，怎样在脆弱、崩溃的废墟上重建自我</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"那些让你辗转反侧的恐惧，可能只是等待被签收的礼物。"</p>
+                    <cite>— EP.60 60|恐惧是未被签收的礼物，怎样在脆弱、崩溃的废墟上重建自我</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把高敏感当作缺陷想要改正</li>
+<li><span class="icon">✗</span> 用自我攻击掩盖脆弱感</li>
+<li><span class="icon">✗</span> 逃避恐惧而不是拆开它</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能在情绪低落时主动调动五感体验美好</li>
+<li><span class="icon">✓</span> 愿意向信任的人展示脆弱</li>
+<li><span class="icon">✓</span> 把恐惧转化为自我了解的线索</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于高敏感自处的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.26</span>
+                <span class="ep-name">26|高敏究竟是我的福，还是我的祸！？秋季反EMO治愈清单</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=26|高敏究竟是我的福，还是我的祸！？秋季反EMO治愈清单" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"明明什么都没有改变，没有什么新事物发生，但就是被狠狠治愈温暖到了"</p></blockquote>
+                <ul class='tactics'><li>建立季节性治愈清单</li><li>用感官体验替代思维反刍</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.60</span>
+                <span class="ep-name">60|恐惧是未被签收的礼物，怎样在脆弱、崩溃的废墟上重建自我</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=60|恐惧是未被签收的礼物，怎样在脆弱、崩溃的废墟上重建自我" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"我们以为的恐惧，不过是未被看见的需要。"</p></blockquote>
+                <ul class='tactics'><li>给恐惧写一封信，询问它在保护自己免受什么伤害</li><li>在心理咨询师或日记中追溯恐惧的童年源头</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="anxiety-deconstruction.html" class="related-card">
+            <span class="related-card__meta">4 集 · 4 洞察</span>
+            <span class="related-card__name">焦虑拆解</span>
+            <span class="related-card__desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行</span>
+        </a>
+
+        <a href="subjectivity-building.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">主体性建立</span>
+            <span class="related-card__desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/intimacy-practice" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">关系边界</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>亲密关系修炼</h1>
+    <p class="hero-desc">亲密关系是把小猫肚皮展现给别人，我们交出了依赖，也给了对方伤害我们的武器。学会在情绪海啸中看懂心理剧本，用成年的自己拥抱内在小孩，是爱的终身课题。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>每个人都有对失去与被理解的渴望</h3>
+                </div>
+                <p class="step-desc">亲密关系可以很美好，但也可以很丑陋。因为其实是把自己的小猫肚皮展现给别人。每个人都有对失去爱人的恐惧，有对自己是不是足够好的担忧，有对被理解被欣赏的渴望。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"每个人都有对失去爱人的恐惧，有对自己是不是足够好的担忧，有对被理解被欣赏的渴望。"</p>
+                    <cite>— EP.5 05|致不能相守的恋人，因为我们有同样的脆弱</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"“学会如何去爱”是一生的课题，愿我们都有爱的意愿。愿我们都有爱的能力。"</p>
+                    <cite>— EP.5 05|致不能相守的恋人，因为我们有同样的脆弱</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>爱情面前人人平等</h3>
+                </div>
+                <p class="step-desc">美若天仙如玫瑰，也要在爱情里面吃苦；平凡普通如我们每一个凡人，也都有在爱中被滋养的瞬间。爱情的形态各不相同，但爱情面前人人平等。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"爱情是上天给予凡人的恩宠，美若天仙如玫瑰，也要在爱情里面吃苦；平凡普通如我们每一个凡人，也都有在爱中被滋养的瞬间。"</p>
+                    <cite>— EP.9 09|爱神不分贵贱美丑！平等地吃苦，平等地幸福</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"爱情面前人人平等。"</p>
+                    <cite>— EP.9 09|爱神不分贵贱美丑！平等地吃苦，平等地幸福</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>在情绪海啸中找回定海神针</h3>
+                </div>
+                <p class="step-desc">越亲近的人越容易成为情绪的导火索。拆解藏在情绪背后的心理剧本，从依恋模式到客体关系，用成年的自己拥抱那个没被好好接住的小孩。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"为什么越亲近的人，越容易成为情绪的“导火索”？"</p>
+                    <cite>— EP.81 81|爱的进化：如何在情绪海啸中找回内心的定海神针</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"学会用成年的自己，拥抱那个没被好好接住的小孩，最终找回内心的定海神针。"</p>
+                    <cite>— EP.81 81|爱的进化：如何在情绪海啸中找回内心的定海神针</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把最差的脾气留给最亲近的人</li>
+<li><span class="icon">✗</span> 期待伴侣无条件读懂自己的需求</li>
+<li><span class="icon">✗</span> 用争吵掩盖未被安抚的童年创伤</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能在冲突中觉察自己的情绪触发点</li>
+<li><span class="icon">✓</span> 愿意向伴侣展示脆弱而非只用愤怒表达</li>
+<li><span class="icon">✓</span> 在亲密关系中保留独立的自我空间</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于亲密关系修炼的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.5</span>
+                <span class="ep-name">05|致不能相守的恋人，因为我们有同样的脆弱</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=05|致不能相守的恋人，因为我们有同样的脆弱" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"因为其实是把自己的“小猫肚皮”展现给别人，我们交出了依赖，当然也就给了对方伤害我们的武器。"</p></blockquote>
+                <ul class='tactics'><li>在亲密关系中练习渐进式自我暴露</li><li>建立冲突后的修复仪式</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.81</span>
+                <span class="ep-name">81|爱的进化：如何在情绪海啸中找回内心的定海神针</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=81|爱的进化：如何在情绪海啸中找回内心的定海神针" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"我们为什么崩溃、又为什么总在责怪争吵。"</p></blockquote>
+                <ul class='tactics'><li>情绪爆发时先问自己：这个反应属于现在还是过去</li><li>用成人自我对话安抚内在小孩</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="boundary-guarding.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">边界守护</span>
+            <span class="related-card__desc">人际关系中的许多痛苦源于边界失守。无论是得寸进尺的登门槛效应，还是耗电型关系的情感掠夺，守住边界都需要识别动机、建立需求</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/randomness-and-surrender" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">人生选择</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>随机与臣服</h1>
+    <p class="hero-desc">人生既有随机性也有必然性。成功也许是运气，但日复一日的坚持不随机。学会接受无常、顺势而为，在随机中守护本我的确定性。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>成功也许是运气，但坚持不随机</h3>
+                </div>
+                <p class="step-desc">当我们能更清醒认识到成功也许是靠运气后，也就能更坦然地面对失败。随机的只是被看见的那个moment，但不随机的是我们确实在日复一日的坚持。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"当我们能更清醒认识到成功也许是靠运气后，也就能更坦然地面对失败。随机的只是被看见的那个moment，但不随机的是我们确实在日复一日的坚持啊。"</p>
+                    <cite>— EP.8 08|投资，跑步，辞职…那个随机漫步的傻瓜</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>90%由你对事情的反应决定</h3>
+                </div>
+                <p class="step-desc">生活中10%是由发生在你身上的事情组成，而另外90%则是由你对所发生的事情如何反应决定。我们无法控制随机事件，但可以修炼自己的反应模式。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"生活中10%是由发生在你身上的事情组成，而另外90%则是由【你对所发生的事情如何反应】决定"</p>
+                    <cite>— EP.56 56|“不评判，敬随机”—给所有处在人生分岔路的人</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"有人困在雨里，有人在雨中赏雨。"</p>
+                    <cite>— EP.22 22|跑不到的柏马终点，没赶上的股票市场：原来一切痛苦的根源都在于“我不接受”</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>顺势而为不等于放弃自我</h3>
+                </div>
+                <p class="step-desc">敬随机性，因为随机是宇宙的底层规则。但遇到的人和事是随机的，人冥冥中想要去成为的本我是不随机的，由你自己决定。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"敬随机性，因为【随机】是宇宙的底层规则；但到最后我们会发现...遇到的人和事是随机的，但人冥冥中想要去成为的本我是不随机的，由你自己决定。"</p>
+                    <cite>— EP.56 56|“不评判，敬随机”—给所有处在人生分岔路的人</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"个人好恶并不会引导我的生命。通过放弃那些强大力量对我的控制，让一个更强大的力量来指引我生命，那就是生命本身。"</p>
+                    <cite>— EP.56 56|“不评判，敬随机”—给所有处在人生分岔路的人</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把失败完全归因于运气不好</li>
+<li><span class="icon">✗</span> 试图控制所有不可控的因素</li>
+<li><span class="icon">✗</span> 把臣服理解为消极放弃</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 面对意外能快速调整心态</li>
+<li><span class="icon">✓</span> 在失败中看到随机因素从而不自责</li>
+<li><span class="icon">✓</span> 坚持每日微行动 regardless of 结果</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于随机与臣服的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.8</span>
+                <span class="ep-name">08|投资，跑步，辞职…那个随机漫步的傻瓜</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=08|投资，跑步，辞职…那个随机漫步的傻瓜" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"随机性无处不在，当我们能更清醒认识到成功也许是靠运气后，也就能更坦然地面对失败。"</p></blockquote>
+                <ul class='tactics'><li>区分结果中的技能因素与运气因素</li><li>建立过程导向的评估体系</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.56</span>
+                <span class="ep-name">56|“不评判，敬随机”—给所有处在人生分岔路的人</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=56|“不评判，敬随机”—给所有处在人生分岔路的人" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"万事万物都有我：你怎么对待TA，你的潜意识抱有什么希望"</p></blockquote>
+                <ul class='tactics'><li>练习费斯汀格效应：把注意力放在反应而非事件上</li><li>写臣服日记记录无法控制的事与可控的回应</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="hardship-leap.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">硬撑与跃迁</span>
+            <span class="related-card__desc">生活没有那么多十拿九稳，很多快速成长发生在不得不硬着头皮上的时刻。硬撑的本质是在做没有准备好但又不得不做的事，这往往是功</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/sales-influence" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">表达沟通</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">2 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>销售与影响力</h1>
+    <p class="hero-desc">销售力是离人性最近、离交易最近的能力。任何岗位做到顶级都离不开价值交换。构建信任、洞察需求、传递价值，是职场通关的终极密码。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 2 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>各行各业做到顶级都是销售</h3>
+                </div>
+                <p class="step-desc">IP创始人贩卖生活方式，投资银行家承揽业务，老板就是公司最大的销售。销售是一个下限和上限都很高的工作，是大多数人通关职场的终极密码。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"各行各业做到顶级都是销售"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"销售是一个下限和上限都很高的工作。"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>用能力、诚信与善意打破沟通壁垒</h3>
+                </div>
+                <p class="step-desc">销售的底层逻辑远不止是卖产品，而是关乎沟通、信任、影响力的构建。无论是ToB还是ToC，本质都是实现资源互换与价值共赢。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"本期我们聊到了可落地的信任模型与价值飞轮，以及如何用能力、诚信与善意，打破沟通壁垒，实现资源互换与价值共赢。"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"让自己的实力不被损耗的传递出去"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>信任公式的三个分子与一个分母</h3>
+                </div>
+                <p class="step-desc">专业力回答我能做什么，共情力回答我能考虑你的立场与恐惧，可靠性回答我是否言行一致。而自私度是分母，过度自我中心会瓦解前面的一切。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"专业力：我能做什么？我独特的价值是什么？共情力：我能考虑你的立场、利益甚至恐惧。可靠性：是否言行一致，是否承诺过度"</p>
+                    <cite>— EP.43 43|成年人的输赢博弈：努力是入场券，信任才是终极货币</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"麦肯锡信任公式：信任🟰可靠度reliability X可信度capability X亲密度intimacy/自私度self centered"</p>
+                    <cite>— EP.43 43|成年人的输赢博弈：努力是入场券，信任才是终极货币</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 轻视销售能力认为与自己岗位无关</li>
+<li><span class="icon">✗</span> 过度承诺而损害可靠性</li>
+<li><span class="icon">✗</span> 在沟通中只讲自己想讲的而不考虑对方利益</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能清晰说出自己的独特价值主张</li>
+<li><span class="icon">✓</span> 在谈判中先倾听对方立场再回应</li>
+<li><span class="icon">✓</span> 有持续的转介绍或合作邀约</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 2 期节目中关于销售与影响力的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.76</span>
+                <span class="ep-name">76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=76|带着这个能力穿越回职场起点，我一定可以走的更顺更远" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"职场的本质其实是价值的交换：把产品销售出去获得客户，把理念销售出去提高效率，把能力传递出去获得机会和资源。"</p></blockquote>
+                <ul class='tactics'><li>每次会议前明确自己要销售的核心价值</li><li>建立个人信任账户记录每一次承诺与交付</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.43</span>
+                <span class="ep-name">43|成年人的输赢博弈：努力是入场券，信任才是终极货币</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=43|成年人的输赢博弈：努力是入场券，信任才是终极货币" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"信任其实是：“基于对他人行为的积极期望而愿意接受伤害的意愿”。"</p></blockquote>
+                <ul class='tactics'><li>主动展示自己的脆弱以建立亲密度</li><li>在每次交互中降低自私度提高共情力</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="effective-expression.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">高效表达</span>
+            <span class="related-card__desc">表达不佳往往不是嘴笨，而是深度思考与逻辑框架的缺失。表达力是思考力、逻辑力、语言组织力三位一体的综合能力，是把复杂感受转</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/sport-flow" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">习惯精力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>运动与心流</h1>
+    <p class="hero-desc">运动是找回主体性、自我价值感和掌控感的重要途径。当我们全身心投入并把自己置之度外时，焦虑与迷茫会被轻轻关在心门之外。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>运动帮人找回主体性与掌控感</h3>
+                </div>
+                <p class="step-desc">自我挑战代表了人身体和心灵综合的进步，尤其量变到质变的过程让人最爽。那种因为自主意识回归产生的掌控感，让人有勇气去面对即将到来的任何事。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"自我挑战代表了人身体和心灵综合的进步，是种天人合一的感受，其中尤其量变到质变的过程让人最爽！"</p>
+                    <cite>— EP.59 59| 屋内空调kuku吹，非跑山里去受罪？你会爱上越野跑，因为它像浓缩的人生</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"运动如何帮人找回主体性、自我价值感和掌控感"</p>
+                    <cite>— EP.59 59| 屋内空调kuku吹，非跑山里去受罪？你会爱上越野跑，因为它像浓缩的人生</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>心流是幸福的副产品</h3>
+                </div>
+                <p class="step-desc">当我们真正沉下心让自己与正在做的事融为一体时，那些缠绕心头的焦虑、迷茫都会被轻轻关在心门之外。专注于具体的事是抵抗无序生活的良方。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"幸福是一个人全心全意投入并把自己置之度外时意外获得的副产品。"</p>
+                    <cite>— EP.71 71|巅峰状态修炼手册：运动如何帮我们丝滑进入心流</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"当我们真正沉下心让自己与正在做的事融为一体时，那些缠绕心头的焦虑、迷茫，那些说不清道不明的痛苦，仿佛都被轻轻关在了心门之外。"</p>
+                    <cite>— EP.71 71|巅峰状态修炼手册：运动如何帮我们丝滑进入心流</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>精力管理是探索世界的工具</h3>
+                </div>
+                <p class="step-desc">因为还有很多事情想做，才会感觉时间不够用；因为还有很多地方想去，才会希望自己的能量能够满格。运动是提升能量满格状态的核心方式。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"因为还有很多事情想做，才会感觉时间不够用；因为还有很多地方想去，才会希望自己的能量能够满格。"</p>
+                    <cite>— EP.2 02|&quot;高能量&quot;感的术与法｜没有理论，全是实践的精力管理指南</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把运动当作惩罚而非滋养</li>
+<li><span class="icon">✗</span> 只关注结果数据而忽略过程中的心流</li>
+<li><span class="icon">✗</span> 因为追求完美表现而中断运动</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 运动成为日常秩序的重要锚点</li>
+<li><span class="icon">✓</span> 在运动过程中体验到时间流逝感变弱</li>
+<li><span class="icon">✓</span> 运动后情绪与认知状态明显改善</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于运动与心流的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.59</span>
+                <span class="ep-name">59| 屋内空调kuku吹，非跑山里去受罪？你会爱上越野跑，因为它像浓缩的人生</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=59| 屋内空调kuku吹，非跑山里去受罪？你会爱上越野跑，因为它像浓缩的人生" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"那种因为自主意识回归产生的掌控感，让我有勇气去面对即将到来的任何事"</p></blockquote>
+                <ul class='tactics'><li>选择一项需要渐进挑战的户外运动</li><li>记录运动中的心流时刻与身体反馈</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.71</span>
+                <span class="ep-name">71|巅峰状态修炼手册：运动如何帮我们丝滑进入心流</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=71|巅峰状态修炼手册：运动如何帮我们丝滑进入心流" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"在念头纷飞、万事似乎都失了章法的时代，我们总在寻找一根能串起生活的线。"</p></blockquote>
+                <ul class='tactics'><li>把运动作为一天的串珠之线</li><li>跑步时专注呼吸节奏而非配速</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="habit-formation.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">习惯养成</span>
+            <span class="related-card__desc">习惯构成了人一天60%以上的行为。真正持久的改变不是靠意志力，而是承认自己的脆弱，在清醒时刻提前部署，让好习惯顺着最小阻</span>
+        </a>
+
+        <a href="anti-burnout.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">反倦怠</span>
+            <span class="related-card__desc">长期高压后的身心俱疲并非因为不自律，而是能量支持系统尚未搭建完成。通过明确目标、分类时间、夺回定义权，建立不需要太多消耗</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/subjectivity-building" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">情绪心力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>主体性建立</h1>
+    <p class="hero-desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东亚文化语境下的必修功课。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>把评价权从外界收回来</h3>
+                </div>
+                <p class="step-desc">当一个人把评价权交给外界时，整个大脑都会变笨。主体性意味着不再为了迎合他人而委屈自己，在讨好与自我间找到稳定的锚点。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"当一个人把评价权交给外界时，整个大脑都会变笨，而主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"主体性重建方法论：识别动机真伪、建立需求清单，用公式完成边界表达。"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>以女性为第一视角独立存在</h3>
+                </div>
+                <p class="step-desc">我们生活在一个父权制为主导的社会体系中。请以女性为第一性别视角去思考，这个视角过去我们都不够清晰，但它是迈向更文明的必由之路。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"请记住一切以女性为第一视角独立存在的思考方式的对立面，就是厌女。"</p>
+                    <cite>— EP.30 30|撕开“厌女”的封皮，发现里面全是“好东西”</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"女性主义不光是女性主义的福音，对男性也是存在一定实际好处的。最关键因为它是社会迈向更文明，经济迈向更发达，人类迈向更自由平等的必由之路。"</p>
+                    <cite>— EP.30 30|撕开“厌女”的封皮，发现里面全是“好东西”</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>守住边界是主体性的外显</h3>
+                </div>
+                <p class="step-desc">学会在关系中守住边界，在评价中稳住自我，在委屈中勇敢表达。你不必追求人人喜欢，也不必被外界标准定义。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"学会在关系中守住边界，在评价中稳住自我，在委屈中勇敢表达。"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"愿每个在自我探索路上的毕业生都能握紧人生的方向盘：既有对抗伤害的底气，也有真诚待人的柔软"</p>
+                    <cite>— EP.75 75|夺回主体性：不在意外界评价，不在关系中内耗</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把主体性等同于自私冷漠</li>
+<li><span class="icon">✗</span> 过度解释自己的边界导致边界失守</li>
+<li><span class="icon">✗</span> 在原生家庭共生关系中丧失独立判断</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能平静地说出不而不附带愧疚解释</li>
+<li><span class="icon">✓</span> 做决定时先问自己需要而不是别人期待</li>
+<li><span class="icon">✓</span> 面对否定时内心波动较小</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于主体性建立的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.75</span>
+                <span class="ep-name">75|夺走主体性：不在意外界评价，不在关系中内耗</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=75|夺走主体性：不在意外界评价，不在关系中内耗" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"原生家庭共生、听话哲学和应试教育这三座东亚文化中扼杀主体性的大山"</p></blockquote>
+                <ul class='tactics'><li>建立个人需求优先级清单</li><li>用简单句式表达边界：我需要/我不想/我选择</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.30</span>
+                <span class="ep-name">30|撕开“厌女”的封皮，发现里面全是“好东西”</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=30|撕开“厌女”的封皮，发现里面全是“好东西”" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"没有人规定不清楚厌女的定义，就不能去理解女性主义"</p></blockquote>
+                <ul class='tactics'><li>在日常决策中练习女性第一性视角</li><li>承认并审视自己未经审视的处境</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="anxiety-deconstruction.html" class="related-card">
+            <span class="related-card__meta">4 集 · 4 洞察</span>
+            <span class="related-card__name">焦虑拆解</span>
+            <span class="related-card__desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行</span>
+        </a>
+
+        <a href="high-sensitivity-self-care.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">高敏感自处</span>
+            <span class="related-card__desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/wealth-framework" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">财富金钱</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>财富框架搭建</h1>
+    <p class="hero-desc">赚钱的本质是价值交换。在谈财富之前，先看清自己的资源禀赋与基本盘，不带评判地全然接受自己的牌，才能建立长期可持续的财富系统。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 3 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>赚钱的本质在于价值交换</h3>
+                </div>
+                <p class="step-desc">谈论赚钱之前问自己两个问题：你在创造什么价值，你能分走什么价值。识别自己的资源禀赋——技能、时间、身体，是财富框架的起点。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"赚钱的本质在于价值交换，谈论赚钱之前问自己两个问题：你在创造什么价值，你能分走什么价值。"</p>
+                    <cite>— EP.33 33|0-1建立财富框架：上天给的基础牌，不去评判才能打好！</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"识别资源禀赋：技能（专业技能-学历和工作经验累加，其他技能-美貌、特征等）、时间、身体"</p>
+                    <cite>— EP.33 33|0-1建立财富框架：上天给的基础牌，不去评判才能打好！</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>不带评判地接受自己的牌</h3>
+                </div>
+                <p class="step-desc">基本盘的好与不好都是相对的。只有不带评判地全然接受自己的牌，我们才能把这副牌打得很响很亮。财富增长的关键是抓红利、进圈层、追趋势。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"基本盘的好和不好都是相对的，一定要不带评判的，全然接受自己的牌，我们才能把这副牌打得很响很亮！"</p>
+                    <cite>— EP.33 33|0-1建立财富框架：上天给的基础牌，不去评判才能打好！</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"钱的本质是一种能量，能量只有在流动中才能创造价值。"</p>
+                    <cite>— EP.27 27|漂亮饭名牌包大房子  匮乏、物欲与野心</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>理财的终极目标是让生活更幸福</h3>
+                </div>
+                <p class="step-desc">投资不是为了战胜他人，而是让我们的生活更幸福。要幸福地去追求，而不是去追求那个虚妄的幸福。建立投资系统，驯服比较与贪婪。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"投资不是为了战胜他人，而是让我们的生活更幸福。要幸福的去追求，而不是去追求那个虚妄的幸福。"</p>
+                    <cite>— EP.84 84|摆脱理财焦虑：关于投资与财富受用一生的思维模型</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"真正的财富系统，始于你如何看待自己与金钱的关系，如何驯服心中的比较与贪婪，如何让每一分积累，都坚实而平静地导向你想要的生活"</p>
+                    <cite>— EP.84 84|摆脱理财焦虑：关于投资与财富受用一生的思维模型</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 脱离自身禀赋空谈财富自由</li>
+<li><span class="icon">✗</span> 把钱看作静态存量而不是流动能量</li>
+<li><span class="icon">✗</span> 在投资中与他人攀比导致追涨杀跌</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能清晰列出自己的资源禀赋清单</li>
+<li><span class="icon">✓</span> 有明确的理财账户划分原则</li>
+<li><span class="icon">✓</span> 面对市场波动时情绪平稳</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 3 期节目中关于财富框架搭建的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.33</span>
+                <span class="ep-name">33|0-1建立财富框架：上天给的基础牌，不去评判才能打好！</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=33|0-1建立财富框架：上天给的基础牌，不去评判才能打好！" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"如果基本盘不“好”：0-10万：靠打工；10万-百万级：靠技能；百万-千万级：靠杠杆"</p></blockquote>
+                <ul class='tactics'><li>诚实评估自己的基本盘</li><li>根据所处阶段选择对应的增长杠杆</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.84</span>
+                <span class="ep-name">84|摆脱理财焦虑：关于投资与财富受用一生的思维模型</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=84|摆脱理财焦虑：关于投资与财富受用一生的思维模型" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"为何你会在一个错误的股票，甚至一段错误的人生路径上越陷越深"</p></blockquote>
+                <ul class='tactics'><li>建立止损机制不仅用于投资也用于人生</li><li>用复利思维看待长期积累</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="consumer-cycle-awareness.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">周期中的消费观</span>
+            <span class="related-card__desc">在经济上行与下行的周期轮动中，区分什么是时代推着走的消费，什么是内心真正的必须。剥离社会期待与阶层符号，在有限资源中回归</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div><div class="spa-page" data-page="skills/workplace-trust" style="display:none;">
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">职业成长</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">2 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">3 个洞察</span>
+    </div>
+    <h1>职场信任构建</h1>
+    <p class="hero-desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、可信度与亲密度的信任交换。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 2 期节目的 3 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>信任是基于对他人行为的积极期望而愿意接受伤害的意愿</h3>
+                </div>
+                <p class="step-desc">喜欢、欣赏、爱慕的能量强度都远远不及信任。信任需要一起过过事儿，也要彼此展现过脆弱，是人和人之间的深度链接与终极财富。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"信任其实是：“基于对他人行为的积极期望而愿意接受伤害的意愿”。"</p>
+                    <cite>— EP.43 43|成年人的输赢博弈：努力是入场券，信任才是终极货币</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"一生中我们会喜欢很多人，偏爱一些人，但只会信任几个人。"</p>
+                    <cite>— EP.43 43|成年人的输赢博弈：努力是入场券，信任才是终极货币</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>用麦肯锡信任公式指导日常行为</h3>
+                </div>
+                <p class="step-desc">信任等于可靠度乘以可信度乘以亲密度，再除以自私度。这意味着不仅要专业过硬，还要言行一致、能考虑对方立场，并降低自我中心倾向。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"麦肯锡信任公式：信任🟰可靠度reliability X可信度capability X亲密度intimacy/自私度self centered"</p>
+                    <cite>— EP.43 43|成年人的输赢博弈：努力是入场券，信任才是终极货币</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>销售力是职场通关的终极密码</h3>
+                </div>
+                <p class="step-desc">任何岗位做到底都离不开价值交换。把理念销售出去提高效率，把能力传递出去获得机会和资源，让自己的实力不被损耗地传递出去。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"销售力也是大多数人通关职场的终极密码，因为任何岗位做到底都离不开价值的交换。"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"职场的本质其实是价值的交换：把产品销售出去获得客户，把理念销售出去提高效率，把能力传递出去获得机会和资源。"</p>
+                    <cite>— EP.76 76|带着这个能力穿越回职场起点，我一定可以走的更顺更远</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 只展示专业能力却忽视可靠性</li>
+<li><span class="icon">✗</span> 过度承诺导致可信度崩塌</li>
+<li><span class="icon">✗</span> 在沟通中只关注自己想说什么</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 同事愿意把关键任务交给你</li>
+<li><span class="icon">✓</span> 跨部门合作时阻力很小</li>
+<li><span class="icon">✓</span> 上级在重要决策前主动征求你的意见</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 2 期节目中关于职场信任构建的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.43</span>
+                <span class="ep-name">43|成年人的输赢博弈：努力是入场券，信任才是终极货币</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=43|成年人的输赢博弈：努力是入场券，信任才是终极货币" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"信任构建的基本盘-专业力：我能做什么？我独特的价值是什么？-共情力：我能考虑你的立场、利益甚至恐惧-可靠性：是否言行一致，是否承诺过度"</p></blockquote>
+                <ul class='tactics'><li>每次承诺前评估自己的交付能力</li><li>在沟通中先复述对方立场再表达观点</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="energy-management.html" class="related-card">
+            <span class="related-card__meta">4 集 · 4 洞察</span>
+            <span class="related-card__name">精力管理</span>
+            <span class="related-card__desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是</span>
+        </a>
+
+        <a href="first-principles-thinking.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">第一性原理思维</span>
+            <span class="related-card__desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对</span>
+        </a>
+
+        <a href="career-transition.html" class="related-card">
+            <span class="related-card__meta">4 集 · 3 洞察</span>
+            <span class="related-card__name">转型与深耕</span>
+            <span class="related-card__desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+</div>
+
+<div class="back-to-top" id="backToTop">↑</div>
+
+
+<script>
+(function() {
+  function showPage(pageId) {
+    var pages = document.querySelectorAll('.spa-page');
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].style.display = 'none';
+    }
+    var target = document.querySelector('[data-page="' + pageId + '"]');
+    if (target) {
+      target.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.startsWith('http') || href.startsWith('//') || href.startsWith('#')) return;
+    e.preventDefault();
+    var pageId = href.replace(/\.html$/, '').replace(/^\.\.\//, '');
+    if (pageId === '' || pageId === './' || pageId === 'index') pageId = 'index';
+    showPage(pageId);
+    history.pushState(null, '', '#' + pageId);
+  });
+
+  window.addEventListener('popstate', function() {
+    var hash = location.hash.slice(1) || 'index';
+    showPage(hash);
+  });
+
+  var initial = location.hash.slice(1) || 'index';
+  showPage(initial);
+
+  function initReveal() {
+    var els = document.querySelectorAll('.reveal:not(.visible)');
+    if (!els.length) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function(el) { io.observe(el); });
+    } else {
+      els.forEach(function(el) { el.classList.add('visible'); });
+    }
+  }
+
+  var _origShow = showPage;
+  showPage = function(pid) {
+    _origShow(pid);
+    setTimeout(initReveal, 50);
+  };
+
+  var btn = document.getElementById('backToTop');
+  if (btn) {
+    window.addEventListener('scroll', function() {
+      btn.classList.toggle('visible', window.scrollY > 400);
+    });
+    btn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  initReveal();
+})();
+</script>
+
+</body>
+</html>

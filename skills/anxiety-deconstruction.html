@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焦虑拆解 — 毕不了业 技能详情</title>
+<style>
+  /* ========== Reset & Base ========== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0A1628;
+    color: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; }
+
+  /* ========== Layout ========== */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 640px) { .container { padding: 0 16px; } }
+
+  /* ========== Top Nav ========== */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+    padding: 14px 0;
+  }
+  .top-nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; color: #94A3B8;
+    transition: color .2s;
+  }
+  .back-link:hover { color: #E8D5A8; }
+  .back-link svg { width: 16px; height: 16px; }
+  .nav-podcast-name {
+    font-size: 14px; color: #C9A96E; font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* ========== Hero ========== */
+  .hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid rgba(201,169,110,0.10);
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(201,169,110,0.12);
+    color: #C9A96E;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-tag-sep { color: #94A3B8; font-size: 12px; }
+  .hero h1 {
+    font-size: 40px; font-weight: 800; line-height: 1.2;
+    color: #F1F5F9; margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    font-size: 17px; color: #94A3B8; line-height: 1.75;
+    max-width: 720px;
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 40px 0 32px; }
+    .hero h1 { font-size: 28px; }
+    .hero-desc { font-size: 15px; }
+  }
+
+  /* ========== Section Common ========== */
+  .section { padding: 56px 0; }
+  .section + .section { border-top: 1px solid rgba(201,169,110,0.08); }
+  .section-header { margin-bottom: 36px; }
+  .section-title {
+    font-size: 26px; font-weight: 700; color: #F1F5F9;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .section-title .icon { font-size: 24px; }
+  .section-subtitle { font-size: 15px; color: #94A3B8; }
+
+  /* ========== The Guide ========== */
+  .guide-step {
+    background: #111D33;
+    border: 1px solid rgba(201,169,110,0.10);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    margin-bottom: 20px;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .guide-step:hover {
+    border-color: rgba(201,169,110,0.25);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  }
+  .step-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 14px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,169,110,0.12);
+    color: #C9A96E;
+    font-size: 16px; font-weight: 800;
+    border-radius: 10px;
+    letter-spacing: -0.02em;
+  }
+  .step-header h3 {
+    font-size: 19px; font-weight: 700; color: #F1F5F9;
+    line-height: 1.4; padding-top: 4px;
+  }
+  .step-desc {
+    font-size: 15px; color: #94A3B8; line-height: 1.75;
+    margin-bottom: 16px; padding-left: 52px;
+  }
+  .step-quotes { padding-left: 52px; }
+  .step-quotes blockquote {
+    background: #0F1D32;
+    border-left: 3px solid #C9A96E;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .step-quotes blockquote p {
+    font-size: 14px; color: #E2E8F0; line-height: 1.7;
+    font-style: italic;
+  }
+  .step-quotes blockquote cite {
+    display: block; margin-top: 8px;
+    font-size: 12px; color: #C9A96E; font-style: normal;
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .guide-step { padding: 20px 18px 18px; }
+    .step-desc, .step-quotes { padding-left: 0; }
+    .step-header h3 { font-size: 17px; }
+  }
+
+  /* ========== Dos & Don'ts ========== */
+  .dos-donts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media (max-width: 700px) {
+    .dos-donts { grid-template-columns: 1fr; }
+  }
+  .dd-card {
+    border-radius: 12px; padding: 28px;
+    border: 1px solid transparent;
+  }
+  .dd-card--dont {
+    background: rgba(239,68,68,0.08);
+    border-color: rgba(239,68,68,0.18);
+  }
+  .dd-card--do {
+    background: rgba(16,185,129,0.08);
+    border-color: rgba(16,185,129,0.18);
+  }
+  .dd-card__title {
+    font-size: 16px; font-weight: 700; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dd-card--dont .dd-card__title { color: #EF4444; }
+  .dd-card--do .dd-card__title { color: #10B981; }
+  .dd-card__list { display: flex; flex-direction: column; gap: 10px; }
+  .dd-card__list li {
+    font-size: 14px; color: #E2E8F0; line-height: 1.65;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .dd-card--dont .dd-card__list li::before {
+    content: "✗"; color: #EF4444; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .dd-card--do .dd-card__list li::before {
+    content: "✓"; color: #10B981; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ========== Episode Perspectives ========== */
+  .ep-perspective {
+    background: #111D33;
+    border: 1px solid rgba(201,169,110,0.10);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .25s;
+  }
+  .ep-perspective:hover {
+    border-color: rgba(201,169,110,0.22);
+  }
+  .ep-perspective__header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 24px;
+    background: #0D1B2A;
+    border-bottom: 1px solid rgba(201,169,110,0.08);
+  }
+  .ep-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(201,169,110,0.14);
+    color: #C9A96E;
+    font-size: 12px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .ep-name {
+    font-size: 15px; font-weight: 600; color: #F1F5F9;
+    line-height: 1.4;
+  }
+  .ep-link {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #C9A96E;
+    white-space: nowrap;
+    transition: color .2s;
+    text-decoration: none;
+  }
+  .ep-link:hover { color: #E8D5A8; }
+  .ep-perspective__body { padding: 20px 24px; }
+  .ep-perspective__body blockquote {
+    background: #0F1D32;
+    border-left: 3px solid #C9A96E;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 14px; color: #E2E8F0;
+    font-style: italic; line-height: 1.7;
+  }
+  .tactics { display: flex; flex-direction: column; gap: 8px; }
+  .tactics li {
+    font-size: 14px; color: #94A3B8; line-height: 1.65;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tactics li::before {
+    content: "▸"; color: #C9A96E; font-weight: 700; flex-shrink: 0;
+  }
+  @media (max-width: 640px) {
+    .ep-perspective__header { padding: 14px 16px; }
+    .ep-perspective__body { padding: 16px; }
+  }
+
+  /* ========== Related Skills ========== */
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .related-card {
+    background: #111D33;
+    border: 1px solid rgba(201,169,110,0.10);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column; gap: 10px;
+    text-decoration: none;
+  }
+  .related-card:hover {
+    border-color: rgba(201,169,110,0.30);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .related-card__name {
+    font-size: 16px; font-weight: 700; color: #F1F5F9;
+    line-height: 1.4;
+  }
+  .related-card__meta {
+    font-size: 12px; color: #94A3B8;
+  }
+  .related-card__desc {
+    font-size: 13px; color: #94A3B8; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ========== Footer ========== */
+  .site-footer {
+    border-top: 1px solid rgba(201,169,110,0.10);
+    padding: 40px 0;
+    text-align: center;
+  }
+  .footer-line {
+    font-size: 13px; color: #64748B; line-height: 1.8;
+  }
+  .footer-line a { color: #C9A96E; transition: color .2s; }
+  .footer-line a:hover { color: #E8D5A8; }
+
+  /* ========== Decorative Gradient ========== */
+  .hero::before {
+    content: "";
+    position: fixed; top: 0; left: 0; right: 0; height: 400px;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 100%);
+    pointer-events: none; z-index: -1;
+  }
+
+  /* ========== Scroll-reveal animation ========== */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==================== Top Nav ==================== -->
+<nav class="top-nav">
+  <div class="container">
+    <a href="../index.html" class="back-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      返回首页
+    </a>
+    <span class="nav-podcast-name">毕不了业</span>
+  </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="hero-tag">情绪心力</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 集</span>
+      <span class="hero-tag-sep">·</span>
+      <span class="hero-tag">4 个洞察</span>
+    </div>
+    <h1>焦虑拆解</h1>
+    <p class="hero-desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行动力与清晰感。</p>
+  </div>
+</section>
+
+<!-- ==================== The Guide ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">📖</span> The Guide</h2>
+      <p class="section-subtitle">来自 4 期节目的 4 个关键洞察</p>
+    </div>
+
+    
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h3>焦虑的近义词是自由</h3>
+                </div>
+                <p class="step-desc">焦虑也分很多种，需要自己去回溯和探索。焦虑的反义词是具体、控制、计划、确定，而它的近义词可以总结为自由——既是对自由的恐惧，亦是对自由的渴望。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"焦虑的反义词有很多：具体、控制、计划、确定…但焦虑的近义词好像可以总结为一个：自由。焦虑是对自由的恐惧，亦是对自由的渴望。"</p>
+                    <cite>— EP.6 06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h3>真正的痛苦是预期之外、脱离掌控的</h3>
+                </div>
+                <p class="step-desc">所有别人说的苦、以为的苦都不算苦。真正的痛苦永远是那些预期之外、始料未及、脱离掌控的。跳过情绪，就能看见精神的自由。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"所有别人说的苦以为的苦都不算苦，真正的痛苦对于我们而言永远是那些预期之外、始料未及、脱离掌控的。"</p>
+                    <cite>— EP.22 22|跑不到的柏马终点，没赶上的股票市场：原来一切痛苦的根源都在于“我不接受”</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"其实痛苦就在那里，它是一场经历，只要跳过情绪，就看见精神的自由。"</p>
+                    <cite>— EP.22 22|跑不到的柏马终点，没赶上的股票市场：原来一切痛苦的根源都在于“我不接受”</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h3>戳破延迟满足的陷阱</h3>
+                </div>
+                <p class="step-desc">被误解的延迟满足，本质是在富足情况下为更有价值的长远结果放弃即时满足的自控力，而不是不断延后自我价值实现与享受快乐的时刻。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"延迟满足本身是在富足情况下为更有价值的长远的结果放弃及时满足的自控力；不是不断延后自我价值实现的时刻，获得奖赏的时刻和享受快乐的时刻。"</p>
+                    <cite>— EP.29 29|你不是延迟满足，你只是在恐惧幸福</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"好的东西是生长出来的，不是等出来的。"</p>
+                    <cite>— EP.29 29|你不是延迟满足，你只是在恐惧幸福</cite>
+                </blockquote></div>
+            </div>
+
+            <div class="guide-step">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h3>消除选择模糊才能停止逃避</h3>
+                </div>
+                <p class="step-desc">拖延、摆烂、暴食往往不是意志力薄弱，而是因为我们把自己被动置于了选择模糊的境地。清晰边界才能更好地全情投入。</p>
+                <div class="step-quotes">
+                <blockquote>
+                    <p>"所谓选择模糊，是我们在面对众多可能性时无法做出清晰、明确的选择。"</p>
+                    <cite>— EP.39 39|坏情绪自救计划-为什么一休息就有羞耻感？为什么明明撑了却还想吃？</cite>
+                </blockquote>
+                <blockquote>
+                    <p>"把这个模糊的东西找出来，正视它、面对它、解决它，是每个人必须学习对自救指南。"</p>
+                    <cite>— EP.39 39|坏情绪自救计划-为什么一休息就有羞耻感？为什么明明撑了却还想吃？</cite>
+                </blockquote></div>
+            </div>
+
+  </div>
+</section>
+
+<!-- ==================== Dos & Don'ts ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">⚖️</span> 正反面清单</h2>
+    </div>
+    <div class="dos-donts">
+      <!-- 常见误区 -->
+      <div class="dd-card dd-card--dont">
+        <div class="dd-card__title">
+          <span>✗</span> 常见误区
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✗</span> 把焦虑当作需要消灭的敌人</li>
+<li><span class="icon">✗</span> 用不断忙碌来逃避真正的问题</li>
+<li><span class="icon">✗</span> 将享乐不断推迟到虚无的终点</li>
+        </ul>
+      </div>
+      <!-- 做对的信号 -->
+      <div class="dd-card dd-card--do">
+        <div class="dd-card__title">
+          <span>✓</span> 做对的信号
+        </div>
+        <ul class="dd-card__list">
+          <li><span class="icon">✓</span> 能在焦虑时写下具体的三件可控小事</li>
+<li><span class="icon">✓</span> 面对意外挫折时较快恢复平静</li>
+<li><span class="icon">✓</span> 能在当下找到微小而具体的快乐</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Episode Perspectives ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🎙️</span> 全部嘉宾观点</h2>
+      <p class="section-subtitle">深入了解 4 期节目中关于焦虑拆解的分享</p>
+    </div>
+
+    
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.6</span>
+                <span class="ep-name">06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=06|从打车买啤酒到面试千亿市值公司CFO，焦虑平等的眷顾每一个人" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"焦虑也分很多种，这需要我们自己去回溯，去探索。"</p></blockquote>
+                <ul class='tactics'><li>给焦虑写病历，记录触发场景和具体想法</li><li>把焦虑翻译成对自由的渴望清单</li></ul></div>
+        </div>
+
+        <div class="ep-perspective">
+            <div class="ep-perspective__header">
+                <span class="ep-badge">EP.29</span>
+                <span class="ep-name">29|你不是延迟满足，你只是在恐惧幸福</span>
+                <a class="ep-link" href="https://www.xiaoyuzhoufm.com/search?q=29|你不是延迟满足，你只是在恐惧幸福" target="_blank" rel="noopener noreferrer">收听原集 ↗</a>
+            </div>
+            <div class="ep-perspective__body">
+                <blockquote><p>"The journey is the reward"</p></blockquote>
+                <ul class='tactics'><li>在长远目标中设置阶段性奖励</li><li>每天记录一件当下就能享受的微小快乐</li></ul></div>
+        </div>
+
+  </div>
+</section>
+
+<!-- ==================== Related Skills ==================== -->
+<section class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="icon">🔗</span> 相关技能</h2>
+    </div>
+    <div class="related-grid">
+      
+        <a href="high-sensitivity-self-care.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">高敏感自处</span>
+            <span class="related-card__desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，</span>
+        </a>
+
+        <a href="subjectivity-building.html" class="related-card">
+            <span class="related-card__meta">3 集 · 3 洞察</span>
+            <span class="related-card__name">主体性建立</span>
+            <span class="related-card__desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东</span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-line">生成时间：2026-04-16 15:24</p>
+    <p class="footer-line">数据来源：小宇宙 <a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank" rel="noopener">https://www.xiaoyuzhoufm.com/podcast/1744805485</a></p>
+  </div>
+</footer>
+
+<!-- ==================== Scroll Reveal ==================== -->
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('visible'); });
+  }
+})();
+</script>
+
+</body>
+</html>

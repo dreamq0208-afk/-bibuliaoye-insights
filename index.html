@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毕不了业 | 播客洞察</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #0A1628;
+            color: #E2E8F0;
+            line-height: 1.75;
+            font-size: 16px;
+        }
+        a { color: #C9A54E; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #E8C96A; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(160deg, #0A1628 0%, #132237 40%, #1B3A5C 100%);
+            padding: 72px 0 56px;
+            text-align: center;
+            border-bottom: 2px solid #C9A54E;
+        }
+        .header h1 {
+            font-family: Georgia, "Noto Serif SC", "PingFang SC", serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        .header .hosts {
+            font-size: 1.05rem;
+            color: #94A3B8;
+            margin-bottom: 20px;
+        }
+        .gold-divider {
+            height: 2px;
+            max-width: 200px;
+            margin: 0 auto 20px;
+            background: linear-gradient(90deg, transparent, #C9A54E, transparent);
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .stat-pill {
+            border: 1px solid #C9A54E;
+            color: #C9A54E;
+            padding: 5px 18px;
+            border-radius: 2px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+        .header .description {
+            max-width: 720px;
+            margin: 0 auto;
+            color: #94A3B8;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== Category Nav ===== */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+            padding: 0;
+            background: #0E1D30;
+            border-bottom: 1px solid #1B3A5C;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .category-nav__tag,
+        .nav-tag {
+            padding: 14px 22px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #94A3B8;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .category-nav__tag:hover, .category-nav__tag.active,
+        .nav-tag:hover, .nav-tag.active {
+            color: #C9A54E;
+            border-bottom-color: #C9A54E;
+        }
+
+        /* ===== Section Title ===== */
+        .section-block,
+        .category-section {
+            padding: 56px 0 16px;
+        }
+        .section-header,
+        .category-section__header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .section-header .slash,
+        .category-section__marker {
+            color: #C9A54E;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .section-header h2,
+        .category-section__title {
+            font-family: Georgia, "Noto Serif SC", serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        .section-header .section-stats,
+        .category-section__stats {
+            color: #94A3B8;
+            font-size: 0.88rem;
+        }
+        .section-desc,
+        .category-section__desc {
+            color: #94A3B8;
+            font-size: 0.92rem;
+            margin-bottom: 28px;
+            padding-left: 44px;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, #C9A54E, transparent);
+            margin-bottom: 28px;
+        }
+
+        /* ===== Skill Cards Grid ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            padding-bottom: 24px;
+        }
+
+        /* --- Upper-Lower Structure Card --- */
+        .skill-card {
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-decoration: none;
+        }
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Card upper section — dark background with episode badge */
+        .skill-card__top {
+            background: #0E1D30;
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+        }
+        .skill-card__badge {
+            display: inline-block;
+            border: 1px solid #C9A96E;
+            color: #C9A96E;
+            padding: 3px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        /* Card lower section — slightly lighter background with content */
+        .skill-card__body {
+            background: #1A2F4A;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .skill-card__title {
+            font-family: Georgia, "Noto Serif SC", serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .skill-card__desc {
+            color: #94A3B8;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .skill-card__link {
+            color: #C9A96E;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .skill-card:hover .skill-card__link {
+            color: #E8C96A;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #1B3A5C;
+            color: #64748B;
+            font-size: 0.85rem;
+        }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 42px;
+            height: 42px;
+            border-radius: 2px;
+            background: #C9A54E;
+            color: #0A1628;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(201,165,78,0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 200;
+        }
+        .back-to-top.visible { opacity: 1; }
+        .back-to-top:hover { background: #E8C96A; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .section-desc,
+            .category-section__desc { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>毕不了业</h1>
+            <p class="hosts">🎙️ 宏宏、羊伊</p>
+            <div class="gold-divider"></div>
+            <div class="stats-row">
+                <span class="stat-pill">97 集分析</span>
+                <span class="stat-pill">18 个主题</span>
+                <span class="stat-pill">{{TOTAL_INSIGHTS}} 个洞察</span>
+                <span class="stat-pill">7 个分类</span>
+            </div>
+            <p class="description">这档播客以两位30+女性主播的真实职场与人生经历为底色，从精力管理、情绪拆解到财富框架与关系边界，构建了一套面向当代年轻人的自我探索系统。内容兼具金融大厂的专业视角与长跑越野的身体实践，在不确定的时代中传递‘主体性’与‘知行合一’的行动哲学。</p>
+        </div>
+    </header>
+
+    <nav class="category-nav">
+        <a class="category-nav__tag" href="#cat-职业成长">职业成长</a>
+<a class="category-nav__tag" href="#cat-情绪心力">情绪心力</a>
+<a class="category-nav__tag" href="#cat-财富金钱">财富金钱</a>
+<a class="category-nav__tag" href="#cat-人生选择">人生选择</a>
+<a class="category-nav__tag" href="#cat-习惯精力">习惯精力</a>
+<a class="category-nav__tag" href="#cat-关系边界">关系边界</a>
+<a class="category-nav__tag" href="#cat-表达沟通">表达沟通</a>
+    </nav>
+
+    <main class="container">
+        
+    <section class="category-section" id="cat-职业成长">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">职业成长</h2>
+            <span class="category-section__stats">4 项技能 | 13 条洞察</span>
+        </div>
+        <div class="category-section__desc">围绕职场进阶、思维模型、信任构建与职业转型的核心议题，帮助听众在下行周期中锻造可迁移的‘真本事’。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/energy-management.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">精力管理</h3>
+                <p class="skill-card__desc">精力管理不是通过意志力透支自己，而是通过习惯、睡眠、能量象限的科学调配，让身体与认知处于高唤醒却不疲惫的可持续状态。它是探索自己与世界的工具，而非目的本身。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/first-principles-thinking.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">第一性原理思维</h3>
+                <p class="skill-card__desc">在职场中，真正消耗人的不是情绪本身，而是缺乏将情绪拆解为客观现状的能力。第一性原理要求我们把事情还原到最小单位，用行为对接现实，从而夺回工作领域中的主体性。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/workplace-trust.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">2 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">职场信任构建</h3>
+                <p class="skill-card__desc">在职场竞争中，专业与努力只是入场券，信任才是终极货币。无论是向上沟通、跨部门协作还是个人影响力打造，本质都是基于可靠度、可信度与亲密度的信任交换。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/career-transition.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">转型与深耕</h3>
+                <p class="skill-card__desc">在经济下行与AI冲击的周期中，主业很难从一而终，但元能力是可以迁徙的。将过往积累转化为可迁移模型，找到禀赋、热爱与市场的交集，是普通人破局的关键。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-情绪心力">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">情绪心力</h2>
+            <span class="category-section__stats">3 项技能 | 10 条洞察</span>
+        </div>
+        <div class="category-section__desc">聚焦焦虑拆解、高敏感自处与主体性建立，帮助听众在情绪波动中保持稳定内核，夺回人生掌控权。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/anxiety-deconstruction.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">4 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">焦虑拆解</h3>
+                <p class="skill-card__desc">焦虑不是敌人，而是对自由的恐惧与渴望。通过将模糊的选择具体化、区分事实与想象、破除延迟满足的误区，我们可以把焦虑转化为行动力与清晰感。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/high-sensitivity-self-care.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">高敏感自处</h3>
+                <p class="skill-card__desc">高敏感体质让人更容易emo，但也让五感更敏锐。学会接纳被压抑的部分、将恐惧视为未被签收的礼物、在季节更迭中主动治愈自己，是高敏感者的生存智慧。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/subjectivity-building.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">主体性建立</h3>
+                <p class="skill-card__desc">主体性是帮我们对抗内耗、重新夺回人生掌控权的密码。从识别动机真伪到建立需求清单，从拒绝凝视到完成边界表达，重建主体性是东亚文化语境下的必修功课。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-财富金钱">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">财富金钱</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从财富框架搭建到周期中的消费观，帮助听众建立与金钱的健康关系，在流动中创造能量与价值。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/wealth-framework.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">财富框架搭建</h3>
+                <p class="skill-card__desc">赚钱的本质是价值交换。在谈财富之前，先看清自己的资源禀赋与基本盘，不带评判地全然接受自己的牌，才能建立长期可持续的财富系统。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/consumer-cycle-awareness.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">周期中的消费观</h3>
+                <p class="skill-card__desc">在经济上行与下行的周期轮动中，区分什么是时代推着走的消费，什么是内心真正的必须。剥离社会期待与阶层符号，在有限资源中回归本真。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-人生选择">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">人生选择</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">探讨在人生分岔路口如何决策、如何与随机性和解，以及如何在未准备好的时刻勇敢跃迁。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/hardship-leap.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">硬撑与跃迁</h3>
+                <p class="skill-card__desc">生活没有那么多十拿九稳，很多快速成长发生在不得不硬着头皮上的时刻。硬撑的本质是在做没有准备好但又不得不做的事，这往往是功力大涨的契机。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/randomness-and-surrender.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">随机与臣服</h3>
+                <p class="skill-card__desc">人生既有随机性也有必然性。成功也许是运气，但日复一日的坚持不随机。学会接受无常、顺势而为，在随机中守护本我的确定性。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-习惯精力">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">习惯精力</h2>
+            <span class="category-section__stats">3 项技能 | 9 条洞察</span>
+        </div>
+        <div class="category-section__desc">从习惯养成、运动心流到反倦怠系统，帮助听众建立不依赖意志力的自主循环，在每日行动中重获掌控感。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/habit-formation.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">习惯养成</h3>
+                <p class="skill-card__desc">习惯构成了人一天60%以上的行为。真正持久的改变不是靠意志力，而是承认自己的脆弱，在清醒时刻提前部署，让好习惯顺着最小阻力自然流淌。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/sport-flow.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">运动与心流</h3>
+                <p class="skill-card__desc">运动是找回主体性、自我价值感和掌控感的重要途径。当我们全身心投入并把自己置之度外时，焦虑与迷茫会被轻轻关在心门之外。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/anti-burnout.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">反倦怠</h3>
+                <p class="skill-card__desc">长期高压后的身心俱疲并非因为不自律，而是能量支持系统尚未搭建完成。通过明确目标、分类时间、夺回定义权，建立不需要太多消耗就能主动充能的动态平衡。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-关系边界">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">关系边界</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从亲密关系修炼到耗电型关系的逃离，帮助听众在人际交往中守住边界、表达真实，构建滋养而非消耗的连接。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/boundary-guarding.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">边界守护</h3>
+                <p class="skill-card__desc">人际关系中的许多痛苦源于边界失守。无论是得寸进尺的登门槛效应，还是耗电型关系的情感掠夺，守住边界都需要识别动机、建立需求清单，并勇敢完成边界表达。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/intimacy-practice.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">亲密关系修炼</h3>
+                <p class="skill-card__desc">亲密关系是把小猫肚皮展现给别人，我们交出了依赖，也给了对方伤害我们的武器。学会在情绪海啸中看懂心理剧本，用成年的自己拥抱内在小孩，是爱的终身课题。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+
+    <section class="category-section" id="cat-表达沟通">
+        <div class="category-section__header">
+            <div class="category-section__marker">//</div>
+            <h2 class="category-section__title">表达沟通</h2>
+            <span class="category-section__stats">2 项技能 | 6 条洞察</span>
+        </div>
+        <div class="category-section__desc">从高效表达到销售影响力的构建，帮助听众把内在实力清晰看见且有效放大，在职场与生活中建立信任与价值交换。</div>
+        <div class="skills-grid">
+            
+        <a href="skills/effective-expression.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">3 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">高效表达</h3>
+                <p class="skill-card__desc">表达不佳往往不是嘴笨，而是深度思考与逻辑框架的缺失。表达力是思考力、逻辑力、语言组织力三位一体的综合能力，是把复杂感受转化为清晰表达的核心竞争力。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+
+        <a href="skills/sales-influence.html" class="skill-card">
+            <div class="skill-card__top">
+                <span class="skill-card__badge">2 集</span>
+            </div>
+            <div class="skill-card__body">
+                <h3 class="skill-card__title">销售与影响力</h3>
+                <p class="skill-card__desc">销售力是离人性最近、离交易最近的能力。任何岗位做到顶级都离不开价值交换。构建信任、洞察需求、传递价值，是职场通关的终极密码。</p>
+                <span class="skill-card__link">查看主题 →→</span>
+            </div>
+        </a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="gold-divider" style="margin-bottom:20px;max-width:120px;"></div>
+            <p>生成时间：2026-04-16 15:24 · 数据来源：<a href="https://www.xiaoyuzhoufm.com/podcast/1744805485" target="_blank">小宇宙</a></p>
+            <p style="margin-top:4px;color:#475569;">Podcast Analyzer · 播客内容洞察引擎</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) {
+                    const nav = document.querySelector('.category-nav');
+                    const offset = nav ? nav.offsetHeight : 0;
+                    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - offset - 16, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
